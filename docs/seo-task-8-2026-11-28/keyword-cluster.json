@@ -1,0 +1,90 @@
+{
+  "reusedNovember20": [
+    {
+      "keyword": "deepswap alternative",
+      "volume": 30,
+      "kd": 0,
+      "cpc": 4.02,
+      "intent": "commercial",
+      "date": "2026-11-20",
+      "source": "Earlier Nov 20 OpenSEO metrics",
+      "cluster": "deepswap",
+      "moneyPage": "/deepswap-alternative",
+      "ownerUrl": "/deepswap-alternative",
+      "placement": "Primary: title, H1, meta and intro",
+      "status": "Target",
+      "note": ""
+    },
+    {
+      "keyword": "deepswap alternatives",
+      "volume": 20,
+      "kd": 0,
+      "cpc": 4.95,
+      "intent": "commercial",
+      "date": "2026-11-20",
+      "source": "Fresh OpenSEO fixed-list metrics",
+      "cluster": "deepswap",
+      "moneyPage": "/deepswap-alternative",
+      "ownerUrl": "/deepswap-alternative",
+      "placement": "Secondary: relevant H2, body, FAQ or accurate image caption",
+      "status": "Target",
+      "note": ""
+    },
+    {
+      "keyword": "deepswap free alternative",
+      "volume": 10,
+      "kd": 0,
+      "cpc": null,
+      "intent": "commercial",
+      "date": "2026-11-20",
+      "source": "Fresh OpenSEO fixed-list metrics",
+      "cluster": "deepswap",
+      "moneyPage": "/deepswap-alternative",
+      "ownerUrl": "/deepswap-alternative",
+      "placement": "Secondary: relevant H2, body, FAQ or accurate image caption",
+      "status": "Target",
+      "note": ""
+    },
+    {
+      "keyword": "deepswap alternative for photos",
+      "volume": null,
+      "kd": null,
+      "cpc": null,
+      "intent": "unknown",
+      "date": "2026-11-20",
+      "source": "Researcher candidate; fixed metrics returned no row",
+      "cluster": "deepswap",
+      "moneyPage": "/deepswap-alternative",
+      "ownerUrl": "/deepswap-alternative",
+      "placement": "Secondary: relevant H2, body, FAQ or accurate image caption",
+      "status": "Candidate: volume unknown",
+      "note": ""
+    },
+    {
+      "keyword": "deepswap vs remaker",
+      "volume": null,
+      "kd": null,
+      "cpc": null,
+      "intent": "unknown",
+      "date": "2026-11-20",
+      "source": "Researcher candidate; fixed metrics returned no row",
+      "cluster": "deepswap",
+      "moneyPage": "/deepswap-alternative",
+      "ownerUrl": "/deepswap-alternative",
+      "placement": "Scope note / research only",
+      "status": "Scope-dependent",
+      "note": "Separate rival comparison research; not alternative page primary"
+    }
+  ],
+  "freshNovember28": {
+    "requested": [
+      "deepswap alternative no sign up",
+      "deepswap alternative realistic photos",
+      "sites like deepswap",
+      "deepswap vs swapthisface",
+      "deepswap alternative online"
+    ],
+    "returned": [],
+    "note": "No metrics returned; unknown rather than zero."
+  }
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "deepswap-alternative",
+    "status": 200,
+    "title": "Deepswap Alternative for Photo Face Swaps — Try Free",
+    "description": "Looking for a Deepswap alternative? Try SwapThisFace with your own photos. Compare realistic face swap examples, keep your chosen scene and try one swap free.",
+    "canonical": "http://localhost:3099/deepswap-alternative",
+    "h1": 1,
+    "headings": [
+      "SwapThisFace vs Deepswap: which fits your photo?",
+      "Why choose SwapThisFace as your Deepswap alternative?",
+      "Real photo face swap results: compare the face and the scene",
+      "How to use this Deepswap alternative with your own photos",
+      "Looking for better AI face swap results? Start with a fair comparison",
+      "Try a Deepswap alternative on the photo you care about",
+      "Deepswap alternative FAQs"
+    ],
+    "words": 1415,
+    "images": [
+      {
+        "alt": "Source selfie used for this face swap example",
+        "loaded": true
+      },
+      {
+        "alt": "Target photo: A mirror selfie beside a sunlit window",
+        "loaded": true
+      },
+      {
+        "alt": "AI face swap result: the source person's face in a mirror selfie beside a sunlit window",
+        "loaded": true
+      },
+      {
+        "alt": "",
+        "loaded": true
+      },
+      {
+        "alt": "",
+        "loaded": true
+      },
+      {
+        "alt": "",
+        "loaded": true
+      }
+    ],
+    "desktopOverflow": false,
+    "errors": [],
+    "initialSlider": "50",
+    "sliderAfterKey": "51",
+    "mobileOverflow": false,
+    "faqOpens": true,
+    "faqCount": 12
+  }
+]
