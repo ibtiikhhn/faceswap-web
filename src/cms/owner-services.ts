@@ -1,3 +1,4 @@
+import { usableGrant } from '@/server/billing/credits';
 import { plannedReturning } from '@/server/db/d1/plan';
 import { isD1 } from '@/server/db/d1/client';
 import { randomUUID } from 'node:crypto';
@@ -89,8 +90,8 @@ export async function listOwnerSaasOverview(
      left join (
        select
          user_id,
-         sum(remaining_amount) filter (where expires_at is null or expires_at > now()) as credits_available,
-         sum(reserved_amount) as credits_reserved
+         sum(remaining_amount) filter (where ${usableGrant()} and (expires_at is null or expires_at > now())) as credits_available,
+         sum(reserved_amount) filter (where ${usableGrant()} and (expires_at is null or expires_at > now())) as credits_reserved
        from app.credit_grants
        group by user_id
      ) c on c.user_id = u.id
@@ -129,7 +130,7 @@ export async function listOwnerSaasOverview(
     client.query<Record<string, number | string>>(`select
       (select count(*) from app.users) as users,
       (select count(*) from app.users where suspended_at is not null) as suspended,
-      (select coalesce(sum(remaining_amount),0) from app.credit_grants where expires_at is null or expires_at > now()) as credits,
+      (select coalesce(sum(remaining_amount),0) from app.credit_grants where ${usableGrant()} and (expires_at is null or expires_at > now())) as credits,
       (select count(*) from app.swap_jobs) as swaps,
       (select count(*) from app.swap_jobs where state='succeeded') as succeeded,
       (select count(*) from app.swap_jobs where state='failed') as failed`),

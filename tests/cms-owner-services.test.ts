@@ -16,7 +16,7 @@ async function db() {
     )
     .replace('create schema if not exists app;', 'create schema if not exists app; create sequence if not exists app.test_uuid_seq;')
   await client.exec(migration)
-  for (const file of ['0004_security.sql', '0007_owner_audit.sql', '0008_swap_provider_consent.sql']) {
+  for (const file of (await fs.readdir('migrations/app')).filter(f => f.endsWith('.sql') && f !== '0001_initial.sql').sort()) {
     await client.exec((await fs.readFile(path.join(process.cwd(), 'migrations/app', file), 'utf8')).replaceAll('default gen_random_uuid()', "default ('00000000-0000-4000-8000-' || lpad(nextval('app.test_uuid_seq')::text, 12, '0'))::uuid"))
   }
   return client as unknown as DbClient & PGlite

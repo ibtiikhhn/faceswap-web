@@ -3,14 +3,15 @@ import { env } from "@/server/env";
 import { HttpError } from "@/server/http";
 import type { DbClient } from "@/server/db";
 
-// A subscription grant belongs to one paid subscription; packs stand alone.
-function usableGrant() {
-if(usingWhop())return `(source in ('whop_${whopEnvironment()}_pack','whop_${whopEnvironment()}_subscription') and exists (
+// Owner adjustments are usable without a payment or subscription. Purchased credits
+// remain restricted to their billing environment and payment eligibility.
+export function usableGrant() {
+if(usingWhop())return `(source = 'owner_adjustment' or (source in ('whop_${whopEnvironment()}_pack','whop_${whopEnvironment()}_subscription') and exists (
  select 1 from app.whop_payments p where p.grant_id=app.credit_grants.id and not p.disputed and not exists (select 1 from app.whop_disputes d where d.payment_id=p.id and d.environment=p.environment and d.status not in ('won','warning_closed')) and p.revoked_credits<app.credit_grants.original_amount
-))`;
+)))`;
 
 const prefix=env().PADDLE_ENVIRONMENT==='sandbox'?'paddle_sandbox':'paddle';
-return `(source = '${prefix}_pack' or
+return `(source = 'owner_adjustment' or source = '${prefix}_pack' or
  (source = '${prefix}_subscription' and exists (
   select 1 from app.paddle_transactions t join app.subscriptions s on s.paddle_subscription_id=t.subscription_id
   where t.grant_id=app.credit_grants.id and s.status='active' and s.paid_current_period_start<=now() and s.paid_current_period_end>now()

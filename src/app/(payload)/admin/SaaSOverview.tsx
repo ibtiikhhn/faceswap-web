@@ -349,7 +349,7 @@ export default async function SaaSOverview({
               <h2>Customers</h2>
               <p>
                 Open a customer to inspect their photos, results and credit
-                history.
+                history. Balances include only usable credits in the configured billing environment.
               </p>
             </div>
             <form

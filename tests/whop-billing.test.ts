@@ -1,3 +1,4 @@
+import { grantOwnerCredits, listOwnerSaasOverview } from '@/cms/owner-services';
 import { whopConfirmation } from '@/server/billing/whop/confirmation';
 import { reconcileRecentWhopPayments } from '@/server/billing/whop/reconcile';
 import * as provider from '@/server/billing/whop/client';
@@ -8,7 +9,7 @@ import fs from 'node:fs/promises';
 import { createHmac } from 'node:crypto';
 import type { Whop } from '@whop/sdk';
 import { type DbClient,withTransaction } from '@/server/db';
-import { creditBalance,reserveCreditForJob,consumeReservation,releaseReservation } from '@/server/billing/credits';
+import { creditBalance,creditBalances,reserveCreditForJob,consumeReservation,releaseReservation } from '@/server/billing/credits';
 import { settlePayment,verifyWhopEvent,syncMembership,syncDispute,processWhopEvents } from '@/server/billing/whop/events';
 import { publicWhopCatalog } from '@/server/billing/whop/catalog';
 describe.each(['postgres','d1'])('Whop billing on %s',backend=>{
@@ -37,6 +38,21 @@ it('revokes refunds, including refund-before-success ordering',async()=>{
  await apply(payment({refunded_amount:money('0.00')}));expect(await creditBalance(tx,uid)).toBe(0);
 });
 it('applies partial refunds once',async()=>{await apply(payment());await apply(payment({refunded_amount:money('5.00')}));await apply(payment({refunded_amount:money('5.00')}));expect(await creditBalance(tx,uid)).toBe(100);});
+it('makes owner credits usable in production without exposing sandbox purchases and keeps admin balances aligned',async()=>{
+ await apply(payment());
+ await grantOwnerCredits({client:tx,actor:{id:1},userId:uid,amount:5,reason:'Support credit'});
+ vi.stubEnv('WHOP_ENVIRONMENT','production');
+ expect(await creditBalances(tx,uid)).toEqual({available:5,reserved:0});
+ let overview=await listOwnerSaasOverview(tx,{customerId:uid});
+ expect(overview.users[0].creditsAvailable).toBe(5);expect(overview.totals.creditsAvailable).toBe(5);
+ const asset=(await tx.query<{id:string}>("insert into app.assets(user_id,kind,object_key,content_type,width,height,byte_count) values($1,'source','owner-credit-face','image/png',10,10,100) returning id",[uid])).rows[0].id;
+ const job=(await tx.query<{id:string}>("insert into app.swap_jobs(user_id,source_asset_id,target_asset_id,mode,request_key) values($1,$2,$2,'paid_credit','owner-credit-job') returning id",[uid,asset])).rows[0].id;
+ await withTransaction(tx,t=>reserveCreditForJob(t,uid,job));
+ expect(await creditBalances(tx,uid)).toEqual({available:4,reserved:1});
+ overview=await listOwnerSaasOverview(tx,{customerId:uid});expect(overview.users[0].creditsReserved).toBe(1);
+ await withTransaction(tx,t=>consumeReservation(t,job));
+ expect(await creditBalances(tx,uid)).toEqual({available:4,reserved:0});
+});
 it('uses the saved checkout binding after Whop removes a completed hosted link',async()=>{
  await apply(payment());
  await apply(payment({checkout_configuration_id:null}));
