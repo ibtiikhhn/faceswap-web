@@ -43,7 +43,7 @@ const serverEnvSchema = z.object({
   MOCK_SWAP_ENABLED: z.string().default('true'),
   FACE_SWAP_PROVIDER: z.enum(['mock', 'external']).optional(),
   SWAP_PROVIDER: z.enum(['mock', 'external']).default('mock'),
-  CUSTOM_SWAP_URL: z.string().url().default('https://faceswap-django.onrender.com/faceswap_file/'),
+  CUSTOM_SWAP_URL: z.string().url().default('https://faceswap-django.onrender.com/v2/faceswap_file/'),
   CUSTOM_SWAP_RESULT_HOSTS: z.string().default(''),
 })
 

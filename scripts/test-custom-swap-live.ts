@@ -13,7 +13,7 @@ const hosts = new Set<string>();
 const start = Date.now();
 const result = await customSwap({
   source, target,
-  endpoint: 'https://faceswap-django.onrender.com/faceswap_file/',
+  endpoint: 'https://faceswap-django.onrender.com/v2/faceswap_file/',
   resultHosts: ['live-test-host-discovery.invalid'],
 }, {
   fetch: async (url, options) => {

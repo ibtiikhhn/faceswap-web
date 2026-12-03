@@ -14,7 +14,7 @@ function setup(responses:Response[]=[success()]) {
   const download=vi.fn().mockResolvedValue(target); const pause=vi.fn().mockResolvedValue(undefined);
   return {deps:{fetch:fetcher,download,pause} as CustomDependencies,fetcher,download,pause};
 }
-function input(){return {source,target,endpoint:'https://faceswap-django.onrender.com/faceswap_file/',resultHosts:['images.example.com']};}
+function input(){return {source,target,endpoint:'https://faceswap-django.onrender.com/v2/faceswap_file/',resultHosts:['images.example.com']};}
 
 describe('Custom Swap contract',()=>{
  it('sends exact JPEG fields with distinct source/target and stores decoded WebP bytes',async()=>{
@@ -27,6 +27,11 @@ describe('Custom Swap contract',()=>{
    const meta=await sharp(Buffer.from(await file.arrayBuffer())).metadata(); expect(meta.format).toBe('jpeg');expect(meta.width).toBe(width);
   }
   expect(download).toHaveBeenCalledTimes(1); expect((await sharp(result).metadata()).format).toBe('webp');
+ });
+ it('upgrades the legacy upload path while preserving the configured host and query',async()=>{
+  const {deps,fetcher}=setup();
+  await customSwap({...input(),endpoint:'https://gateway.example.com/faceswap_file/?version=test'},deps);
+  expect(String(fetcher.mock.calls[0][0])).toBe('https://gateway.example.com/v2/faceswap_file/?version=test');
  });
  it('retries busy responses with backoff, then succeeds',async()=>{
   const {deps,fetcher,pause}=setup([new Response('',{status:429}),new Response('',{status:503}),success()]);

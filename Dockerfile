@@ -12,7 +12,7 @@ ARG APP_URL=http://localhost:3000
 ARG NEXT_PUBLIC_APP_URL
 ARG SWAPS_ENABLED=true
 ARG SWAP_PROVIDER=mock
-ARG CUSTOM_SWAP_URL=https://faceswap-django.onrender.com/faceswap_file/
+ARG CUSTOM_SWAP_URL=https://faceswap-django.onrender.com/v2/faceswap_file/
 ARG CUSTOM_SWAP_RESULT_HOSTS
 COPY . .
 # Git does not preserve an empty public directory.

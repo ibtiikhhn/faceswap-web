@@ -28,6 +28,8 @@ export async function customSwap(input:{source:Buffer;target:Buffer;endpoint:str
   if(!input.resultHosts.length)throw new CustomSwapError('provider_not_configured','Face-swap result storage is not configured yet.');
   const endpoint=new URL(input.endpoint);
   if(endpoint.protocol!=='https:' || endpoint.username || endpoint.password)throw new CustomSwapError('provider_not_configured','The face-swap endpoint must use HTTPS.');
+  // Upgrade existing deployment settings that still use the unversioned upload URL.
+  if (endpoint.pathname === '/faceswap_file/' || endpoint.pathname === '/faceswap_file') endpoint.pathname = '/v2/faceswap_file/';
   let source:Buffer,target:Buffer;
   try { [source,target]=await Promise.all([jpeg(input.source),jpeg(input.target)]); }
   catch { throw new CustomSwapError('invalid_provider_input','One of the photos could not be prepared. Choose another image.'); }

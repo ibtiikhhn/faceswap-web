@@ -8,13 +8,17 @@ Keep `APP_ENV=staging` while testing. On **both web and worker** set:
 
 ```dotenv
 SWAP_PROVIDER=external
-CUSTOM_SWAP_URL=https://faceswap-django.onrender.com/faceswap_file/
+CUSTOM_SWAP_URL=https://faceswap-django.onrender.com/v2/faceswap_file/
 CUSTOM_SWAP_RESULT_HOSTS=img.theapi.app
 ```
 
 The last value must be comma-separated **exact hostnames**, not URLs or wildcard domains. Include legitimate redirect destinations too. Obtain them from a real successful response and the provider. There is deliberately no guessed allowlist or unrestricted result download. External mode refuses to start without a configured allowlist. Remove or align an old `FACE_SWAP_PROVIDER=mock` alias if present. Keep `SWAP_PROVIDER=mock` until you have the real download hosts. Rebuild/redeploy after configuration changes so public copy and server settings stay aligned. Deploy the web release/migration first, then the updated worker. The release command must run the new `0008_swap_provider_consent.sql` migration before web/worker start. No new package is needed. The migration keeps existing jobs in mock mode and records external-processing permission on new jobs.
 
 Existing R2 and database settings stay in use. Private source/target objects are read server-side; neither R2 credentials nor signed source-image URLs are sent to the provider. The adapter uploads JPEG bytes as multipart `source_image` and `target_image`.
+
+## V2 endpoints
+
+The app submits multipart uploads to `/v2/faceswap_file/`. URL-based clients use `/v2/faceswap_url/`; this app does not submit URL-based swap requests. Existing unversioned `/faceswap_file/` deployment settings are upgraded to the v2 path by the adapter, preserving the configured host. Set `CUSTOM_SWAP_URL` to the v2 URL on both Railway services for explicit configuration.
 
 ## Processing and limits
 
