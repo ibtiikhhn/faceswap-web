@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, ImagePlus, Layers } from './icons';
 
 export function PhotoPossibilities() {
@@ -15,16 +16,16 @@ export function PhotoPossibilities() {
 }
 
 const ideas = [
-  { number: '01', title: 'Compare realistic face swaps', text: 'Look at the source, target, and output together. Check resemblance, lighting, and facial edges before choosing your own photo pair.', tip: 'Review the realistic face swap guide', href: '/realistic-face-swap' },
-  { number: '02', title: 'Put your face on a meme', text: 'Choose a scene that fits the joke, swap in your face, then add a caption in a separate image editor. Start with a finished example to see the steps.', tip: 'Explore face swap memes', href: '/face-swap-for-memes' },
-  { number: '03', title: 'Choose a face swap template', text: 'Browse ready-to-use travel and portrait photos. Selecting a template opens the editor with the target already loaded; you supply the source portrait.', tip: 'Browse photo templates', href: '/templates' },
-  { number: '04', title: 'Inspect before-and-after examples', text: 'See the original photos behind the published results. Compare the eyes, mouth, and surrounding scene instead of judging only a small preview.', tip: 'See source, target, and result', href: '/examples' },
+  { image: 'mirror-result', alt: 'Face swap portrait in a sunlit mirror scene', number: '01', title: 'Realistic portraits. Recognizably you.', text: 'Look at the source, target, and output together. Check resemblance, lighting, and facial edges before choosing your own photo pair.', tip: 'Review the realistic face swap guide', href: '/realistic-face-swap' },
+  { image: 'scenic-route-meme', alt: 'Travel face swap turned into a scenic route meme', number: '02', title: 'Put your face on a meme', text: 'Choose a scene that fits the joke, swap in your face, then add a caption in a separate image editor. Start with a finished example to see the steps.', tip: 'Explore face swap memes', href: '/face-swap-for-memes' },
+  { image: 'paris-result', alt: 'Travel photo face swap beside the Eiffel Tower', number: '03', title: 'Travel photos with a personal twist', text: 'Browse ready-to-use travel and portrait photos. Selecting a template opens the editor with the target already loaded; you supply the source portrait.', tip: 'Browse photo templates', href: '/templates' },
+  { image: 'city-result', alt: 'Completed face swap in an outdoor city café photo', number: '04', title: 'A new look for your social feed', text: 'See the original photos behind the published results. Compare the eyes, mouth, and surrounding scene instead of judging only a small preview.', tip: 'See source, target, and result', href: '/examples' },
 ];
 
 export function PhotoIdeas() {
   return <section className="home-ideas" aria-labelledby="photo-ideas-title"><div className="wrap">
     <div className="section-heading"><div><div className="eyebrow">EXAMPLES AND STARTING POINTS</div><h2 id="photo-ideas-title">What will you make with AI face swap?</h2></div><p>Choose a scene, a template, or an example to inspect.</p></div>
-    <div className="photo-ideas-grid">{ideas.map(idea => <article className="photo-idea" key={idea.number}><span className="idea-number">{idea.number}</span><h3>{idea.title}</h3><p>{idea.text}</p><Link href={idea.href} className="text-link">{idea.tip}<ArrowUpRight size={16}/></Link></article>)}</div>
+    <div className="photo-ideas-grid">{ideas.map(idea => <article className="photo-idea" key={idea.number}><div className="home-idea-photo"><Image src={`/images/examples/${idea.image}.webp`} width={600} height={750} sizes="(max-width: 560px) 90vw, 45vw" alt={idea.alt}/><span className="idea-number">{idea.number}</span></div><div className="home-idea-copy"><h3>{idea.title}</h3><p>{idea.text}</p><Link href={idea.href} className="text-link">{idea.tip}<ArrowUpRight size={16}/></Link></div></article>)}</div>
   </div></section>;
 }
 
@@ -44,7 +45,7 @@ export function PhotoEditingExplainer() {
   return <section className="home-editorial wrap" aria-labelledby="photo-editing-title"><div className="editorial-intro">
     <div><div className="eyebrow">KNOW WHAT YOU’RE CHANGING</div><h2 id="photo-editing-title">How does AI face swap work?</h2></div>
     <div><p>In an AI photo face swap, you provide a source face and an existing target image. You do not need to describe a new scene in a text prompt. Choosing the right target is how you choose the composition, clothing, and background you want to work with.</p><p>If you want a different outfit or setting, start with a different target photo. This editor does not provide background replacement, body reshaping, photo animation, or a tool for generating an entirely new scene.</p><p>Think of a realistic face swap as a question of fit: does the face belong with the pose, lighting, and expression in the target? Compare the result with the original and check the eyes, hairline, and edges before you download or share it.</p></div>
-  </div><div className="home-privacy-note"><ShieldNote/><div><h3>Your photo choices stay in your control.</h3><p>Customer uploads are not posted to a public gallery. Originals expire 24 hours after upload; account results are retained for 30 days and guest results for 24 hours. Download anything you want to keep, and read the <Link href="/privacy">photo retention and deletion details</Link>.</p></div></div></section>;
+  </div><div className="home-privacy-note"><ShieldNote/><div><h3>Your photo choices stay in your control.</h3><p>Customer uploads are not posted to a public gallery. Source photos, target photos, and results are stored privately without automatic expiry until explicitly deleted. Download anything you want to keep, and read the <Link href="/privacy">photo retention and deletion details</Link>.</p></div></div></section>;
 }
 function ShieldNote(){return <span className="privacy-note-icon"><ImagePlus size={23}/></span>;}
 

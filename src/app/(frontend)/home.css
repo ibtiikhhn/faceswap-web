@@ -1,0 +1,93 @@
+/* Homepage editorial system. Keep studio and account layouts untouched. */
+.home-redesign{--muted:#636a60;background:#fafbf7}
+.home-redesign .hero:has(.swap-showcase){padding-block:64px 48px;grid-template-columns:1fr 480px;gap:54px}
+.home-redesign .hero:has(.swap-showcase) h1{font-size:clamp(48px,5.3vw,74px);line-height:1.04;letter-spacing:-3.6px;margin:26px 0}
+.home-redesign .hero .serif-word{display:inline-block;font-size:.84em;color:#596d35;line-height:1.18}
+.home-redesign .hero:has(.swap-showcase) .hero-description{font-size:17px;line-height:1.8;max-width:460px}
+.home-redesign .hero .eyebrow{font-size:10px;letter-spacing:1.5px;line-height:1.7}
+.home-redesign .hero-actions .button{min-height:56px;padding-inline:26px;font-size:15px;border-radius:12px}
+.home-redesign .hero-trial-note{font-size:12px;color:#636a60;margin-top:12px}
+.home-redesign .hero-benefits{font-size:12px;gap:20px}
+.home-redesign .swap-showcase{padding-left:32px}
+.home-redesign .showcase-comparison{border:6px solid #fff;box-shadow:0 20px 60px #27382015;border-radius:26px;transform:rotate(1deg)}
+.home-redesign .showcase-photo-stack{aspect-ratio:4/4.5;border-radius:19px}
+.home-redesign .showcase-source{width:28%;left:-32px;bottom:82px;border:5px solid white;padding:0}
+.home-redesign .showcase-scenes{justify-content:flex-end;gap:8px}
+.home-redesign .showcase-scenes button{display:flex;gap:8px;align-items:center;padding:5px 9px 5px 5px;border:1px solid #dce1d1;background:#fff}
+.home-redesign .showcase-scenes button.is-selected{background:#edf3dd;border-color:#8d9d67}
+.home-redesign .showcase-scenes span{position:static;width:auto;height:auto;clip-path:none;font-size:10px;max-width:65px;text-align:left}
+.home-redesign .showcase-scenes img{width:32px;height:36px}
+.home-redesign .home-jump-nav{display:flex;align-items:center;justify-content:center;gap:35px;padding-block:24px;border-top:1px solid #dfe4d7;font-size:12px}
+.home-jump-nav>span{font-size:9px;letter-spacing:1.5px;color:#737d65}
+.home-jump-nav a{padding-block:8px}
+.home-jump-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.home-redesign .studio-section{background:#eef1e7;padding-block:56px 64px}
+.home-redesign h2{font-size:clamp(28px,3.3vw,42px)!important;letter-spacing:-1.5px!important;line-height:1.2!important}
+.home-redesign .section-heading{margin-bottom:32px}
+.home-redesign .section-heading>p{font-size:14px;line-height:1.7;max-width:330px}
+.home-redesign .how-section{padding-block:80px}
+.home-redesign .steps-grid{gap:24px}
+.home-redesign .how-section .step-card{position:relative;padding:0}
+.home-step-photo{height:245px;position:relative;border-radius:18px;overflow:hidden;background:#e8ecdf;margin-bottom:24px}
+.home-step-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.home-step-photo>span{position:absolute;top:15px;left:15px;background:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.home-redesign .how-section .step-top{display:none}
+.home-redesign .step-card h3{font-size:20px;margin-bottom:12px}
+.home-redesign .step-card p{font-size:15px;line-height:1.8;max-width:100%;color:var(--muted)}
+.home-redesign .home-ideas{background:#20271f;color:#f5f6ee;padding-block:72px}
+.home-redesign .home-ideas .eyebrow{color:#d5ef78}
+.home-redesign .home-ideas .section-heading>p{color:#b4bfad}
+.home-redesign .photo-ideas-grid{gap:24px}
+.home-redesign .photo-idea{padding:0;border:1px solid #45503f;background:#2a3328;border-radius:20px;overflow:hidden}
+.home-idea-photo{position:relative;height:330px;overflow:hidden;background:#3b4435}
+.home-idea-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
+.home-redesign .photo-idea:hover .home-idea-photo img{transform:scale(1.035)}
+.home-redesign .idea-number{position:absolute;top:18px;left:18px;font-size:11px;background:#fff;color:#20271f;border-radius:30px;padding:9px 12px;margin:0}
+.home-idea-copy{padding:28px;display:flex;flex-direction:column;flex:1}
+.home-redesign .photo-idea h3{font-size:23px}
+.home-redesign .photo-idea p{color:#c4cdbd;line-height:1.8}
+.home-redesign .photo-idea .text-link{color:#d5ef78;white-space:normal;margin-top:22px;font-size:13px}
+.home-redesign .home-editorial{padding-block:80px;border:0}
+.home-redesign .editorial-intro{gap:64px}
+.home-redesign .photo-roles{gap:24px}
+.home-redesign .photo-role{background:#f0f3e9;border:1px solid #e1e6d8;border-radius:18px;padding:28px}
+.home-redesign .photo-guide{padding-block:64px;border-top:1px solid #dfe4d7}
+.home-redesign .photo-guide .step-card{padding:26px;background:white;border:1px solid #e1e6d8;border-radius:18px}
+.home-redesign .home-privacy-note{border-radius:18px;background:#eef3e2}
+.home-redesign .home-faq{padding-block:64px 80px;border-top:1px solid #dfe4d7}
+.home-redesign .home-faq-list details{border:1px solid #dfe4d7;border-radius:12px;background:#fff;margin-bottom:12px;padding:0 20px}
+.home-redesign .home-faq-list summary{padding-block:20px;font-size:15px}
+.home-redesign .home-faq-list p{padding-bottom:20px;line-height:1.85}
+.home-redesign .bottom-cta{background:#d5ef78;padding:48px;border-radius:24px;margin-bottom:64px}
+.home-redesign .bottom-cta h2{margin-block:12px}
+@media(max-width:1100px){
+ .home-redesign .hero:has(.swap-showcase){grid-template-columns:1fr 1fr;gap:38px}
+ .home-redesign .hero:has(.swap-showcase) h1{font-size:53px}
+ .home-redesign .showcase-scenes span{display:none}
+ .home-redesign .editorial-intro{gap:30px}
+}
+@media(max-width:760px){
+ .home-redesign .hero:has(.swap-showcase){grid-template-columns:1fr;padding-block:36px;gap:35px;text-align:center}
+ .home-redesign .hero:has(.swap-showcase) h1{font-size:clamp(46px,9vw,65px);letter-spacing:-2.5px}
+ .home-redesign .hero .eyebrow,.home-redesign .hero-actions,.home-redesign .hero-benefits{justify-content:center}
+ .home-redesign .hero:has(.swap-showcase) .hero-description{margin-inline:auto;font-size:16px}
+ .home-redesign .swap-showcase{max-width:480px;padding-left:24px;padding-right:8px;text-align:left}
+ .home-redesign .showcase-source{left:-20px}
+ .home-redesign .showcase-scenes{justify-content:center}
+ .home-redesign .showcase-scenes span{display:block}
+ .home-redesign .home-jump-nav{flex-wrap:wrap;gap:8px 22px;padding-block:18px}
+ .home-jump-nav>span{display:none}
+ .home-redesign .section-heading{align-items:flex-start}
+ .home-redesign .how-section,.home-redesign .home-editorial,.home-redesign .home-ideas,.home-redesign .home-faq,.home-redesign .photo-guide{padding-block:48px}
+ .home-redesign .steps-grid{grid-template-columns:1fr}
+ .home-redesign .how-section .step-card{padding:20px;background:#fff;border-radius:18px;border:1px solid #e1e6d8}
+ .home-step-photo{height:300px}
+ .home-redesign .text-link{white-space:normal;line-height:1.6}
+ .home-idea-photo{height:280px}
+ .home-idea-copy{padding:22px}
+ .home-redesign .bottom-cta{padding:30px 24px;margin-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){.home-redesign *{scroll-behavior:auto!important;transition:none!important}}
+.home-idea-photo img{object-position:50% 65%}
+.home-idea-photo img[src*="mirror-result"]{object-position:50% 58%}
+.home-idea-photo img[src*="scenic-route-meme"]{object-fit:contain;background:#171e17}
