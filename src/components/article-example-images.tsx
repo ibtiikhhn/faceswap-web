@@ -1,3 +1,4 @@
+import { faceSwapTemplates } from '@/lib/face-swap-templates';
 import type { SerializedLinkNode, SerializedTextNode } from '@payloadcms/richtext-lexical';
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react';
 
@@ -6,6 +7,7 @@ const dimensions = new Map<string, [number, number]>([
   ['/images/examples/hillside-result.webp', [736, 920]],
   ['/images/examples/woodland-result.webp', [737, 1319]],
   ['/images/examples/scenic-route-meme.webp', [736, 1036]],
+  ...faceSwapTemplates.map((item): [string, [number, number]] => [item.src, [item.width, item.height]]),
 ]);
 
 export const articleExampleImages: JSXConvertersFunction = ({ defaultConverters }) => ({

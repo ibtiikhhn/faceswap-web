@@ -1,0 +1,8 @@
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:28px 0; }
+.card { min-width:0; border:1px solid var(--line,#deded8); border-radius:18px; overflow:hidden; background:var(--canvas,#faf9f6); }
+.image { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; }
+.body { padding:20px; }
+.body h3 { margin:10px 0; }
+.body p { line-height:1.65; }
+.body a { display:inline-block; margin-top:8px; text-underline-offset:4px; }
+@media(max-width:700px) { .grid {grid-template-columns:1fr;} .image {max-height:460px; object-fit:contain;} }

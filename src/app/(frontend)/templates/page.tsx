@@ -1,29 +1,34 @@
+import { templateCategories } from '@/content/template-categories';
 import Link from 'next/link';
 import { pageMetadata, absoluteUrl, serializeJsonLd } from '@/lib/seo';
 import { faceSwapTemplates } from '@/lib/face-swap-templates';
 
-export const metadata = pageMetadata('Face Swap Templates — Pick a Photo, Add Your Face', 'Choose a travel or portrait face swap template. Open it in the editor, add your selfie, and compare the result with real examples from each scene.', '/templates');
+export const metadata = pageMetadata('Face Swap Templates — Pick a Photo, Add Your Face', 'Browse photo face swap templates for professional headshots, travel, birthdays and costumes. Pick a scene, add your selfie and get tips for a natural-looking edit.', '/templates');
+
+const featuredTemplates = faceSwapTemplates.slice(0, 14);
 
 export default function Templates() {
   return <div className="wrap quality-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Face swap templates',
       url: absoluteUrl('/templates'),
-      mainEntity: { '@type': 'ItemList', itemListElement: faceSwapTemplates.map((item, index) => ({
+      mainEntity: { '@type': 'ItemList', itemListElement: featuredTemplates.map((item, index) => ({
         '@type': 'ListItem', position: index + 1, name: item.title, url: absoluteUrl('/templates#' + item.id),
       })) },
     }) }} />
     <header className="page-header"><h1>Pick a face swap template. Bring your selfie.</h1>
-      <p>Choose the scene you want to recreate. Each template opens in the photo editor with the target already selected, ready for your face. Browse five travel and portrait photos with notes on head angle, framing, and what to inspect in the result.</p>
+      <p>Choose the scene you want to recreate. Each template opens in the photo editor with the target already selected, ready for your face. Browse {faceSwapTemplates.length} travel, portrait, costume and celebration photos with notes on head angle, framing, and what to inspect in the result.</p>
     </header>
-    <nav className="example-nav" aria-label="Choose a template">{faceSwapTemplates.map(item => <a key={item.id} href={'#' + item.id}>{item.title}</a>)}</nav>
-    {faceSwapTemplates.map(item => <section className="quality-section" id={item.id} key={item.id}>
+    <section className="quality-section"><h2>Find a face swap template for your idea</h2><p>Choose a category for a fuller gallery and advice specific to the photo you want to make. Each collection explains what to look for in your selfie, how to inspect the result, and how to prepare the finished picture for sharing.</p><div className="quality-columns">{templateCategories.map(category => <article key={category.slug}><h3><Link href={'/templates/' + category.slug}>{category.label} templates →</Link></h3><p>{category.description}</p><p>{category.templateIds.length} scenes · <Link href={'/templates/' + category.slug}>Explore the collection</Link></p></article>)}</div></section>
+    <h2>Featured photo templates</h2><p>Start with one of these scenes, or use the category galleries above to see the full collection.</p>
+    <nav className="example-nav" aria-label="Choose a featured template">{featuredTemplates.map(item => <a key={item.id} href={'#' + item.id}>{item.title}</a>)}</nav>
+    {featuredTemplates.map(item => <section className="quality-section" id={item.id} key={item.id}>
       <h2>{item.title}</h2>
       <div className="quality-columns">
         <figure style={{ margin: 0 }}><a href={item.src}><img src={item.src} alt={item.title + ' original target photo for a face swap'} width={item.width} height={item.height} loading="lazy" style={{ width: '100%', height: 420, objectFit: 'contain', background: 'var(--canvas)' }} /></a><figcaption className="quality-caption">Original target · {item.width} × {item.height} pixels</figcaption></figure>
         <div><p>{item.scene}</p><h3>Try it for</h3><p>{item.use}</p><h3>Choose your source photo</h3><p>{item.check}</p>
           <Link href={'/face-swap?template=' + item.id} className="button button-dark">Use this template</Link>
-          <p><Link href={'/examples#' + item.id}>See the source and an existing result</Link></p>
+          {item.result ? <p><Link href={'/examples#' + item.id}>See the source and an existing result</Link></p> : <p className="quality-caption">Target photo only. Your generated result will depend on your source selfie.</p>}
         </div>
       </div>
     </section>)}

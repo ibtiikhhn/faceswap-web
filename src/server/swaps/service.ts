@@ -41,6 +41,8 @@ export function formatSwapJob(row: SwapRow) {
     id: row.id,
     status: row.state,
     createdAt: row.created_at,
+    sourceAssetId: row.source_asset_id ?? null,
+    targetAssetId: row.target_asset_id ?? null,
     resultAssetId: row.result_asset_id ?? null,
     isMock: Boolean(row.result_metadata?.mock),
     errorMessage: row.error_message ?? null,
@@ -161,7 +163,7 @@ export async function getSwap(client: DbClient, jobId: string, actor: { userId?:
   return result.rows[0];
 }
 
-export async function listSwaps(client: DbClient, actor: { userId?: string; guestId?: string }, limit = 25) {
+export async function listSwaps(client: DbClient, actor: { userId?: string; guestId?: string }, limit = 25, options: { offset?: number; sort?: "newest" | "oldest" } = {}) {
   return client.query(
     `select j.id, j.state, j.mode, j.error_code, j.error_message, j.created_at, j.finished_at,
             j.source_asset_id, j.target_asset_id, ra.id as result_asset_id, ra.metadata as result_metadata
@@ -169,9 +171,9 @@ export async function listSwaps(client: DbClient, actor: { userId?: string; gues
      left join app.assets ra on ra.id = j.result_asset_id and ra.status <> 'deleted' and (ra.expires_at is null or ra.expires_at > now())
      where (($1::uuid is not null and j.user_id = $1::uuid)
        or ($2::uuid is not null and j.guest_id = $2::uuid and j.user_id is null))
-     order by j.created_at desc
-     limit $3`,
-    [actor.userId ?? null, actor.guestId ?? null, limit]
+     order by j.created_at ${options.sort === "oldest" ? "asc" : "desc"}, j.id ${options.sort === "oldest" ? "asc" : "desc"}
+     limit $3 offset $4`,
+    [actor.userId ?? null, actor.guestId ?? null, limit, options.offset ?? 0]
   );
 }
 

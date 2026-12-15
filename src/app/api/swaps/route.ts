@@ -18,8 +18,18 @@ export async function GET(request: NextRequest) {
   try {
     if (!featureState().database) return config503("Database");
     const actor = await getActor(request);
-    const swaps = await listSwaps(getPool(), actor);
-    return json({ jobs: swaps.rows.map((swap: any) => formatSwapJob(swap)) });
+    const query = z.object({
+      page: z.coerce.number().int().min(1).max(100000).default(1),
+      pageSize: z.coerce.number().int().min(1).max(50).default(12),
+      sort: z.enum(["newest", "oldest"]).default("newest"),
+    }).parse(Object.fromEntries(request.nextUrl.searchParams));
+    const swaps = await listSwaps(getPool(), actor, query.pageSize + 1, {
+      offset: (query.page - 1) * query.pageSize, sort: query.sort,
+    });
+    return json({
+      jobs: swaps.rows.slice(0, query.pageSize).map((swap: any) => formatSwapJob(swap)),
+      page: query.page, pageSize: query.pageSize, hasNext: swaps.rows.length > query.pageSize,
+    });
   } catch (error) {
     return fail(error);
   }

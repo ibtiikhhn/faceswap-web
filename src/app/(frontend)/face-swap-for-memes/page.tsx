@@ -1,3 +1,4 @@
+import { ContentTemplateCards } from '@/components/content-template-cards';
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/seo';
 
@@ -24,6 +25,12 @@ export default function MemeFaceSwaps() {
         <article><h3>The imaginary holiday</h3><p>The coastal photo makes a useful backdrop for “My mind during the last meeting on Friday.” Check the face and neck against your selfie before you add the joke.</p><Link href="/face-swap?template=coast">Use the coastal scene</Link></article>
       </div>
     </section>
+<section className="quality-section"><h2>Photo face swap meme templates: three more ways to tell the joke</h2><p>Match an ordinary situation with an exaggerated setting. These pictures are ready-to-use targets; the captions below are suggestions you can add after downloading your face swap. The editor generates the photo, not the caption.</p>
+<ContentTemplateCards items={[
+{id:'cyberpunk',heading:'When the task needs an upgrade',advice:'Caption idea: “Me installing a whole new personality to answer one email.” The futuristic jacket and neon setting make the overreaction visible. Keep your face large enough to recognize, and place text above the picture so it does not cover the glowing facial edges.'},
+{id:'royal',heading:'A tiny win, a royal celebration',advice:'Caption idea: “Me after remembering my password on the first try.” The crown supplies the exaggerated status. A calm selfie works with the restrained expression; a wide grin may change the joke. Check the temples and hairline before sharing.'},
+{id:'winter-city',heading:'The weather is the punchline',advice:'Caption idea: “Me dressing for the office air conditioning.” The hat, scarf and coat make the setup recognizable without a long explanation. Try a source with a small smile and keep the scarf visible when cropping. Inspect hair beside the cheeks before adding text.'},
+]}/><h3>Make the meme readable in a chat</h3><p>A tall portrait can become tiny in a group conversation. Preview the finished image at phone width and shorten the caption if it takes more effort to read than the joke deserves. Keep text in a separate strip or empty background area, and preserve the eyes and mouth. Send it as a clearly edited joke and get permission before using someone else’s face.</p><p>Need a different setting? Browse <Link href="/templates">travel, birthday and portrait templates</Link> or upload your own picture. The birthday target already includes a “21” balloon: choose it for that specific occasion rather than expecting the face swap to rewrite the age.</p></section>
     <section className="quality-section"><h2>From two photos to a finished meme</h2>
       <ol className="quality-steps">
         <li><h3>Prepare the face and the target</h3><p>Pick a clear selfie and a target picture with visible, unobstructed faces. If the template already has text, make sure the letters leave the eyes and mouth visible. You can start from one of the photos above or upload a picture you have permission to edit.</p></li>

@@ -1,3 +1,4 @@
+import { templateCategories } from '@/content/template-categories';
 import type { MetadataRoute } from 'next';
 import { getPublishedPostSitemapEntries } from '@/server/cms';
 import { absoluteUrl, httpUrl, publicIndexingEnabled } from '@/lib/seo';
@@ -7,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPublishedPostSitemapEntries();
   return [
     ...['/', '/face-swap', '/realistic-face-swap', '/multiple-face-swap', '/face-changer', '/custom-face-swap', '/face-edit', '/face-morph', '/examples', '/templates', '/face-swap-for-memes', '/pricing', '/blog', '/privacy', '/terms', '/refunds'].map(path => ({ url: absoluteUrl(path) })),
+    ...templateCategories.map(category => ({ url: absoluteUrl('/templates/' + category.slug) })),
     ...posts.flatMap(post => {
       const url = absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`);
       const canonical = httpUrl(post.canonicalUrl);
