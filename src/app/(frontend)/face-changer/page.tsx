@@ -3,7 +3,7 @@ import { SwapStudio } from '@/components/swap-studio';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata(
-  'Face Changer — Change a Face in a Photo Online | SwapThisFace',
+  'Face Changer Online — Replace a Face in a Photo',
   'Use the AI face changer to replace a face in a photo with your own portrait. Upload two images, compare the result and download. Try one photo swap free.',
   '/face-changer',
 );

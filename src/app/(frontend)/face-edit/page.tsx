@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SwapStudio } from '@/components/swap-studio';
 import { pageMetadata } from '@/lib/seo';
 
-export const metadata = pageMetadata('Face Edit Online — Edit a Face into a Photo | SwapThisFace', 'Edit a face onto another photo with our AI face editor. Upload a portrait and target, compare real examples, and download your face replacement. Try one swap free.', '/face-edit');
+export const metadata = pageMetadata('Face Edit Online — Edit a Face into a Photo | SwapThisFace', 'Edit a face onto another photo with an AI face editor. Upload a portrait and a target, compare examples and download your face swap.', '/face-edit');
 const questions = [
   ['How can I edit a face onto another photo?', 'Use the portrait of the face you want as the source, and the picture you want to change as the target. Upload both, create the replacement, then compare it with the originals. You do not need to cut around the face or build layers.'],
   ['Can I use the face editor online for free without signing up?', 'You can try one successful guest photo swap without an account. After the trial, sign in and use credits for further generations. The trial does not start a subscription and does not include unlimited edits.'],

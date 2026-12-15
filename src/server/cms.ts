@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { publishedPostWhere } from '@/cms/post-publication'
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -43,6 +44,7 @@ export async function getPublishedPosts(): Promise<CmsListResult> {
     draft: false,
     overrideAccess: false,
     limit: 20,
+    select: { title: true, slug: true, summary: true, publishedAt: true, coverImage: true, coverAlt: true },
     sort: '-publishedAt',
     where: publishedPostWhere(),
   })
@@ -53,7 +55,7 @@ export async function getPublishedPosts(): Promise<CmsListResult> {
   }
 }
 
-export async function getPublishedPost(slug: string): Promise<CmsPostResult> {
+export const getPublishedPost = cache(async (slug: string): Promise<CmsPostResult> => {
   if (!featureState().payload) return { setupRequired: true, post: null }
 
   const payload = await getPayload({ config })
@@ -75,7 +77,7 @@ export async function getPublishedPost(slug: string): Promise<CmsPostResult> {
     setupRequired: false,
     post: response.docs[0] ? { ...toPublishedPost(response.docs[0]), authorName: await publishedAuthorName(payload, response.docs[0].author) } : null,
   }
-}
+})
 
 /** Owner records remain private. Only the credited author's display name is published. */
 async function publishedAuthorName(payload: Awaited<ReturnType<typeof getPayload>>, author: unknown): Promise<string | null> {

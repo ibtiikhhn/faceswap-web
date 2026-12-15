@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { pageMetadata, absoluteUrl, serializeJsonLd } from '@/lib/seo';
 import { faceSwapTemplates } from '@/lib/face-swap-templates';
 
-export const metadata = pageMetadata('Face Swap Templates — Pick a Photo, Add Your Face', 'Browse photo face swap templates for professional headshots, travel, birthdays and costumes. Pick a scene, add your selfie and get tips for a natural-looking edit.', '/templates');
+export const metadata = pageMetadata('Face Swap Templates — Pick a Photo, Add Your Face', 'Browse face swap templates for headshots, travel, birthdays and costumes. Pick a scene and add your selfie with tips for matching light and angles.', '/templates');
 
 const featuredTemplates = faceSwapTemplates.slice(0, 14);
 

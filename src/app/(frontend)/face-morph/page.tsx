@@ -3,7 +3,7 @@ import { SwapStudio } from '@/components/swap-studio';
 import { FaceSwapShowcase } from '@/components/face-swap-showcase';
 import { pageMetadata } from '@/lib/seo';
 
-export const metadata = pageMetadata('Face Morph & Face Swap Online: Two-Photo Guide | SwapThisFace', 'Explore face morph vs face swap, compare photo examples and put a face into a new picture. Our two-photo editor creates face replacements, not percentage blends.', '/face-morph');
+export const metadata = pageMetadata('Face Morph vs Face Swap — Which Photo Edit Do You Need?', 'Compare face morphing and face swapping with photo examples. Learn when to blend two faces and how to replace a face in a picture using our editor.', '/face-morph');
 const questions = [
   ['What is a face morph?', 'A face morph combines facial features from two or more portraits into a blended appearance. An animated morph can also show a transition between faces. A face swap instead uses a source identity in a target picture.'],
   ['Can I put my face into another photo here?', 'Yes. Upload your portrait under “Your face” and the scene under “Your new look.” This editor creates a face replacement. Compare the result and download the version you want to keep.'],

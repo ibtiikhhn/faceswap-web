@@ -47,5 +47,22 @@ export function StudioInvitation() {
 }
 
 export function Footer() {
-  return <footer className="site-footer"><div className="footer-top"><div><Brand/><p>A new perspective, one photo at a time.</p></div><div className="footer-links"><Link href="/face-swap">Create a swap</Link><Link href="/realistic-face-swap">Realistic face swaps</Link><Link href="/multiple-face-swap">Multiple face swaps</Link><Link href="/face-changer">Face changer</Link><Link href="/custom-face-swap">Custom face swaps</Link><Link href="/face-edit">Face editor</Link><Link href="/face-morph">Face morph & swap guide</Link><Link href="/examples">Examples</Link><Link href="/templates">Templates</Link><Link href="/face-swap-for-memes">Face swap memes</Link><Link href="/pricing">Pricing</Link><Link href="/blog">Journal</Link><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms & conditions</Link><Link href="/refunds">Refund policy</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SwapThisFace.com</span><a href="mailto:jasperburges0@gmail.com">Contact support <ArrowUpRight size={13}/></a></div></footer>;
+  return <footer className="site-footer"><div className="footer-top"><div><Brand/><p>A new perspective, one photo at a time.</p></div><div className="footer-groups">
+    <nav aria-label="Photo tools"><strong>Photo tools</strong>
+      <Link href="/face-swap">Create a swap</Link><Link href="/multiple-face-swap">Multiple face swaps</Link>
+      <Link href="/face-changer">Face changer</Link><Link href="/custom-face-swap">Custom face swaps</Link><Link href="/face-edit">Face editor</Link>
+    </nav>
+    <nav aria-label="Photo templates"><strong>Templates</strong>
+      <Link href="/templates">All templates</Link><Link href="/templates/professional-headshots">Headshots</Link>
+      <Link href="/templates/travel">Travel</Link><Link href="/templates/birthday">Birthdays</Link><Link href="/templates/costumes">Costumes</Link>
+    </nav>
+    <nav aria-label="Learn"><strong>Guides</strong>
+      <Link href="/blog">All photo guides</Link><Link href="/examples">Examples</Link><Link href="/realistic-face-swap">Realistic face swaps</Link>
+      <Link href="/face-swap-for-memes">Face swap memes</Link><Link href="/face-morph">Morph vs swap</Link>
+    </nav>
+    <nav aria-label="Support and policies"><strong>Help &amp; policies</strong>
+      <Link href="/blog/face-swap-not-working">Troubleshooting</Link><Link href="/pricing">Pricing</Link>
+      <Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms &amp; conditions</Link><Link href="/refunds">Refund policy</Link>
+    </nav>
+  </div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SwapThisFace.com</span><a href="mailto:jasperburges0@gmail.com">Contact support <ArrowUpRight size={13}/></a></div></footer>;
 }

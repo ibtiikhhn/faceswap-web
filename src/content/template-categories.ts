@@ -147,7 +147,7 @@ export const templateCategories: TemplateCategory[] = [
   },
   {
     slug:'costumes',label:'Costume photos',title:'Costume Face Swap Templates — Cowboy, Royal & Fantasy Photos',
-    description:'Put your face in a costume photo with cowboy, royal, pirate and fantasy face swap templates. Choose a character look and match your selfie to its pose and light.',
+    description:'Put your face in a costume photo with cowboy, royal, pirate and fantasy face swap templates. Match your selfie to the pose and light.',
     heading:'Costume face swap templates: try a different character look',
     intro:[
       'Step into a western portrait, a royal scene or a fantasy character photo with your own face. These costume face swap templates give you a complete outfit and setting to start from. Pick a scene, upload a compatible selfie and review the resulting portrait in the SwapThisFace editor.',
