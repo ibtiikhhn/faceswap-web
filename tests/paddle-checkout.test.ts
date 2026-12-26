@@ -17,6 +17,9 @@ beforeEach(()=>{
 });
 afterEach(()=>vi.unstubAllEnvs());
 describe('Paddle checkout creation',()=>{
+ it('opens the localized hosted checkout for purchases started in Brazil',async()=>{
+  await expect(createPaddleCheckout('user','weekly','subscription','pt-BR')).resolves.toEqual({url:'/pt-br/pagamento?transaction=txn_test'});
+ });
  it('uses Paddle default payment link without the domain override rejected by sandbox',async()=>{
   await expect(createPaddleCheckout('user','weekly','subscription')).resolves.toEqual({url:'/checkout?transaction=txn_test'});
   expect(mocks.create).toHaveBeenCalledWith({items:[{priceId:'pri_01m4enb3ks61ztns5nfvt7tqbf',quantity:1}],customerId:'ctm_test',collectionMode:'automatic',customData:{checkout_id:'checkout-intent'}});

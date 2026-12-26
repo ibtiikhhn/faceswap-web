@@ -1,0 +1,146 @@
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.intro h1 {
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 650px;
+}
+
+.jump {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.jump img {
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid white;
+  transform: rotate(-7deg);
+}
+
+.jump img + img {
+  margin-left: -19px;
+  margin-right: 7px;
+  transform: rotate(7deg);
+}
+
+.jump:hover, .caption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.example {
+  margin-top: clamp(40px, 6vw, 80px);
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  align-items: center;
+  gap: clamp(28px, 6vw, 90px);
+}
+
+.caption h2 {
+  font-size: clamp(27px, 3vw, 38px);
+  letter-spacing: -.04em;
+  margin-top: 10px;
+}
+
+.caption p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.caption a {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.portrait {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.portrait img {
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pair figure {
+  position: relative;
+  margin: 0;
+}
+
+.pair img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background-color: var(--canvas);
+}
+
+.pair figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: white;
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pair figure:last-child figcaption {
+  background: var(--lime);
+}
+
+.questions details p {
+  font-size: 15px;
+}
+
+.questions {
+  margin-bottom: 0;
+}
+
+.actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: center;
+}
+
+@media (max-width: 800px) {
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .jump img {
+    width: 33px;
+    height: 40px;
+  }
+  .example {
+    grid-template-columns: 1fr;
+  }
+  .portrait img {
+    width: 60px;
+    height: 60px;
+  }
+}

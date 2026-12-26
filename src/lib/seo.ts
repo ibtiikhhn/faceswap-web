@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { locales, localizedPath, localizedRoute, translatedPages, type Locale, type LocalizedPage } from './localization';
 
 export const siteName = 'SwapThisFace';
 export function siteOrigin() {
@@ -13,14 +14,34 @@ export function httpUrl(value: string | null | undefined) {
   if (!value?.trim()) return undefined;
   try { const url = new URL(value, `${siteOrigin()}/`); return ['https:', 'http:'].includes(url.protocol) ? url.href : undefined; } catch { return undefined; }
 }
-export function pageMetadata(title: string, description: string, path: string): Metadata {
-  const url = absoluteUrl(path);
-  // Keep editorial titles intact; the site name is supplied separately.
-  const fullTitle = title;
+
+function socialPreview(locale: Locale = 'en', page?: LocalizedPage) {
+  if (locale === 'pt-BR') {
+    return page === 'guide' || page === 'home'
+      ? { url: absoluteUrl('/images/examples/paris-result.webp'), width: 736, height: 1075, alt: 'Montagem com o rosto da selfie na foto de Paris' }
+      : { url: absoluteUrl('/images/examples/city-result.webp'), width: 900, height: 1200, alt: 'Resultado da troca de rosto no retrato em um café' };
+  }
+  return { url: absoluteUrl('/social-preview.png'), width: 1200, height: 630, alt: 'SwapThisFace.com — Recreate a photo with your face' };
+}
+
+export function pageMetadata(title: string, description: string, path: string, canonical?: string | null): Metadata {
+  const url = httpUrl(canonical) ?? absoluteUrl(path);
+  // Skip CMS articles that declare a different canonical.
+  const route = url === absoluteUrl(path) ? localizedRoute(path) : undefined;
+  const languages = route && translatedPages.some(page => page === route.page) ? {
+    ...Object.fromEntries(locales.map(locale => [locale, absoluteUrl(localizedPath(route.page, locale))])),
+    'x-default': absoluteUrl(localizedPath(route.page, 'en')),
+  } : undefined;
+  const preview = socialPreview(route?.locale, route?.page);
+  // Keep editorial titles intact. The site name is supplied separately.
   return {
-    title: { absolute: fullTitle }, description, alternates: { canonical: url },
-    openGraph: { type: 'website', siteName, title: fullTitle, description, url, images: [{url:absoluteUrl('/social-preview.png'),width:1200,height:630,alt:'SwapThisFace.com — Recreate a photo with your face'}] },
-    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [absoluteUrl('/social-preview.png')] },
+    title: { absolute: title }, description, alternates: { canonical: url, languages },
+    openGraph: {
+      type: route?.page === 'guide' ? 'article' : 'website',
+      siteName, title, description, url, images: [preview],
+      ...(route && route.locale !== 'en' && { locale: route.locale.replace('-', '_') }),
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [preview] },
   };
 }
 export function serializeJsonLd(value: unknown) { return JSON.stringify(value).replace(/</g, '\\u003c'); }

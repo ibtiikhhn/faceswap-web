@@ -45,6 +45,7 @@ export function formatSwapJob(row: SwapRow) {
     targetAssetId: row.target_asset_id ?? null,
     resultAssetId: row.result_asset_id ?? null,
     isMock: Boolean(row.result_metadata?.mock),
+    errorCode: row.error_code ?? null,
     errorMessage: row.error_message ?? null,
   };
 }

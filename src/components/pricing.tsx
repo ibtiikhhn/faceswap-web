@@ -2,26 +2,144 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Check, ArrowUpRight, LoaderCircle, CircleAlert, Zap } from './icons';
-import { api, ApiError, errorMessage } from './api-client';
+import { api, ApiError } from './api-client';
 import { useAccount } from './account-provider';
 import { PlanChange } from './plan-change';
-import type { PricingCatalog as Catalog, PricingPlan as Plan } from '@/lib/pricing-catalog';
+import { pricingCopy } from './pricing-copy';
+import { localizedPath, type Locale } from '@/lib/localization';
+import type { PricingCatalog, PricingPlan } from '@/lib/pricing-catalog';
 
-const defaults:Plan[]=[{code:'weekly',name:'Weekly',interval:'week',configured:false,includedCredits:null},{code:'monthly',name:'Monthly',interval:'month',configured:false,includedCredits:null}];
-const descriptions:Record<string,string>={weekly:'For a little creative adventure.',monthly:'Make room for more possibilities.',yearly:'A full year of fresh perspectives.'};
-export function PricingCards({packsOnly=false,initialCatalog}:{packsOnly?:boolean;initialCatalog?:Catalog}={}){
- const {account,loading}=useAccount(); const subscription=account?.subscription; const hasSubscription=Boolean(subscription && ['active','trialing','past_due','paused'].includes(subscription.status??''));
- const [catalog,setCatalog]=useState<Catalog>(initialCatalog??{subscriptions:defaults,creditPacks:[]});const [busy,setBusy]=useState('');const [error,setError]=useState('');const [pending,setPending]=useState(false);
- useEffect(()=>{api<Catalog>('/api/billing/plans').then(setCatalog).catch(e=>setError(errorMessage(e)));},[]);
- async function checkout(code:string,kind:'plan'|'pack'){
-  setBusy(code);setError('');setPending(false);try{const data=await api<{url:string}>(kind==='plan'?'/api/billing/checkout':'/api/billing/credits',{method:'POST',body:JSON.stringify(kind==='plan'?{planCode:code}:{packCode:code})});window.location.assign(data.url);}catch(e){if(e instanceof ApiError&&e.status===401){window.location.assign('/login?next=/pricing');return;}setPending(e instanceof ApiError&&e.code==='checkout_pending');setError(errorMessage(e));}finally{setBusy('');}
- }
- const hasLivePlans=catalog.subscriptions.some(plan=>plan.configured);
- return <div className="pricing-options">{catalog.environment==='sandbox'&&hasLivePlans&&<p className="inline-notice" role="status">Sandbox testing: checkout accepts test payments only. Test credits will not carry over when live billing opens.</p>}{!packsOnly&&<><div className="pricing-option-heading"><span className="eyebrow">FOR REGULAR CREATING</span><h2>Choose a subscription</h2><p>A fresh allowance of swaps each billing period. Choose the schedule that suits you.</p></div><div className="pricing-grid" style={{gridTemplateColumns:"repeat(auto-fit, minmax(min(100%, 320px), 1fr))"}}>{catalog.subscriptions.map(plan=>{
- const current=hasSubscription&&subscription?.planCode===plan.code;
- const amount=plan.unitAmount??plan.amount;const formatted=amount!=null&&plan.currency?new Intl.NumberFormat('en',{style:'currency',currency:plan.currency}).format(amount/100):null;
- return <article key={plan.code} className={`price-card ${current?'current-plan':''}`}>{current?<span className="plan-badge">YOUR CURRENT PLAN</span>:null}<h3>{plan.name}</h3><p>{descriptions[plan.code]}</p><div className={`price-amount ${formatted?'':'unset'}`}>{formatted??(plan.configured?'See checkout':'Coming soon')}{formatted&&<small>/{plan.interval}</small>}</div><p>{plan.includedCredits!=null?`${plan.includedCredits} credits every ${plan.interval}`:'Credit allowance loading'}</p><ul><li><Check/>Single-face photo swaps</li><li><Check/>Private photos and saved history</li><li><Check/>Download your results</li><li><Check/>Buy extra credits when you need them</li><li><Check/>Cancel future renewals anytime</li></ul>{current?<><p className="plan-status">{subscription?.cancelAtPeriodEnd?'Ends':'Renews'} {subscription?.currentPeriodEnd?new Date(subscription.currentPeriodEnd).toLocaleDateString(): 'after your billing period'} · {subscription?.status?.replaceAll('_',' ')}</p><Link href="/dashboard/billing" className="button button-outline button-full">Manage current plan</Link></>:hasSubscription?(catalog.provider!=='whop'&&plan.code==='monthly'&&subscription?.status==='active'&&!subscription.cancelAtPeriodEnd?<PlanChange disabled={!plan.configured||Boolean(busy)}/>:<Link href="/dashboard/billing" className="button button-outline button-full">Manage subscription</Link>):<button onClick={()=>checkout(plan.code,'plan')} disabled={loading||!plan.configured||Boolean(busy)} className="button button-full button-dark">{busy===plan.code?<LoaderCircle size={15} className="spin"/>:<ArrowUpRight size={15}/>} {plan.configured?`Choose ${plan.name.toLowerCase()}`:'Not available yet'}</button>}</article>;
- })}</div><p className="pricing-footnote">One credit per successful swap. Failed swaps release your credit.<br/>{!hasLivePlans?'Purchases are not open yet. Prices shown are in USD; applicable taxes are shown at checkout.':'Subscriptions renew automatically. Manage or cancel future renewals from your billing page.'} Subscription credits expire at the end of their billing period.</p></>}
- {error&&<div role="alert" className="inline-notice"><CircleAlert size={14} style={{verticalAlign:'middle',marginRight:7}}/>{error}{pending&&catalog.provider!=='whop'&&<button className="button button-outline" onClick={async()=>{try{await api('/api/billing/cancel-checkout',{method:'POST'});setPending(false);setError('Pending checkout canceled. You can choose another offer.');}catch(e){setError(errorMessage(e));}}}>{catalog.provider==='whop'?'Close pending checkout':'Cancel pending checkout'}</button>}</div>}
- {!packsOnly&&<div className="pricing-or"><span>OR</span><p>Prefer a one-time purchase?</p></div>}<section className="credit-packs-section" aria-labelledby="credit-packs-heading"><div className="section-heading"><div><div className="eyebrow">PAY AS YOU GO</div><h2 id="credit-packs-heading">Buy credits instead.</h2><p>No subscription. No automatic renewal. Buy once and use your credits whenever you like.</p></div></div><div className="credit-packs-grid">{catalog.creditPacks.map(pack=><article key={pack.code} className="credit-pack-card"><div className="pack-icon"><Zap size={24}/></div><span className="tiny-tag">{pack.code==='large'?'FOR BIG IDEAS':'A CREATIVE BOOST'}</span><h3>{pack.credits?.toLocaleString()} <span>swap credits</span></h3><div className="pack-price">{new Intl.NumberFormat('en',{style:'currency',currency:pack.currency??'USD'}).format((pack.amount??0)/100)}<small>one-time payment</small></div><ul><li><Check size={17}/>Credits never expire</li><li><Check size={17}/>Use with or without a subscription</li><li><Check size={17}/>One credit per successful photo swap</li></ul><button className="button button-dark button-full" disabled={!pack.configured||Boolean(busy)} onClick={()=>checkout(pack.code,'pack')}>{busy===pack.code?'Opening checkout…':pack.configured?`Buy ${pack.credits?.toLocaleString()} credits`:'Not available yet'}<ArrowUpRight size={17}/></button></article>)}</div><p className="pricing-footnote">Prices in USD. Applicable taxes are shown at checkout. Credit packs do not renew automatically.</p></section></div>;
+const defaults: PricingPlan[] = [
+  { code: 'weekly', name: 'Weekly', interval: 'week', configured: false, includedCredits: null },
+  { code: 'monthly', name: 'Monthly', interval: 'month', configured: false, includedCredits: null },
+];
+
+type PricingProps = { packsOnly?: boolean; initialCatalog?: PricingCatalog; locale?: Locale };
+
+export function PricingCards({ packsOnly = false, initialCatalog, locale = 'en' }: PricingProps = {}) {
+  const copy = pricingCopy[locale];
+  const { account, loading } = useAccount();
+  const subscription = account?.subscription;
+  const hasSubscription = Boolean(subscription && ['active', 'trialing', 'past_due', 'paused'].includes(subscription.status ?? ''));
+  const [catalog, setCatalog] = useState<PricingCatalog>(initialCatalog ?? { subscriptions: defaults, creditPacks: [] });
+  const [busy, setBusy] = useState('');
+  const [error, setError] = useState('');
+  const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    api<PricingCatalog>('/api/billing/plans').then(setCatalog).catch(e => setError(copy.loadError(e)));
+  }, [copy]);
+
+  function price(amount: number, currency: string) {
+    return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount / 100);
+  }
+
+  async function checkout(code: string, kind: 'plan' | 'pack') {
+    setBusy(code);
+    setError('');
+    setPending(false);
+    try {
+      const data = await api<{ url: string }>(kind === 'plan' ? '/api/billing/checkout' : '/api/billing/credits', {
+        method: 'POST',
+        body: JSON.stringify(kind === 'plan' ? { planCode: code, locale } : { packCode: code, locale }),
+      });
+      window.location.assign(data.url);
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        window.location.assign(`${localizedPath('login', locale)}?next=${localizedPath('pricing', locale)}`);
+        return;
+      }
+      setPending(e instanceof ApiError && e.code === 'checkout_pending');
+      setError(copy.checkoutError(e));
+    } finally {
+      setBusy('');
+    }
+  }
+
+  async function cancelPending() {
+    try {
+      await api('/api/billing/cancel-checkout', { method: 'POST' });
+      setPending(false);
+      setError(copy.cancelled);
+    } catch (e) {
+      setError(copy.cancelError(e));
+    }
+  }
+
+  const hasLivePlans = catalog.subscriptions.some(plan => plan.configured);
+  return <div className="pricing-options">
+    {catalog.environment === 'sandbox' && hasLivePlans && <p className="inline-notice" role="status">{copy.sandbox}</p>}
+    {!packsOnly && <>
+      <div className="pricing-option-heading">
+        <span className="eyebrow">{copy.subscriptionTag}</span>
+        <h2>{copy.subscriptions}</h2>
+        <p>{copy.subscriptionIntro}</p>
+      </div>
+      <div className="pricing-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))' }}>
+        {catalog.subscriptions.map(plan => {
+          const current = hasSubscription && subscription?.planCode === plan.code;
+          const canUpgrade = catalog.provider !== 'whop' && plan.code === 'monthly' && subscription?.status === 'active' && !subscription.cancelAtPeriodEnd;
+          const amount = plan.unitAmount ?? plan.amount;
+          const formatted = amount != null && plan.currency ? price(amount, plan.currency) : null;
+          const label = copy.plan(plan);
+          return <article key={plan.code} className={`price-card ${current ? 'current-plan' : ''}`}>
+            {current && <span className="plan-badge">{copy.current}</span>}
+            <h3>{label.name}</h3>
+            <p>{label.description}</p>
+            <div className={`price-amount ${formatted ? '' : 'unset'}`}>
+              {formatted ?? (plan.configured ? copy.priceAtCheckout : copy.comingSoon)}
+              {formatted && <small>/{label.interval}</small>}
+            </div>
+            <p>{label.credits}</p>
+            <ul>{copy.features.map(feature => <li key={feature}><Check/>{feature}</li>)}</ul>
+            {current ? <>
+              <p className="plan-status">
+                {subscription?.cancelAtPeriodEnd ? copy.ends : copy.renews}{' '}
+                {subscription?.currentPeriodEnd ? new Date(subscription.currentPeriodEnd).toLocaleDateString(locale === 'en' ? undefined : locale) : copy.afterPeriod}
+                {' · '}{copy.status(subscription?.status ?? '')}
+              </p>
+              <Link href={localizedPath('billing', locale)} className="button button-outline button-full">{copy.managePlan}</Link>
+            </> : hasSubscription ? (
+              canUpgrade
+                ? <PlanChange locale={locale} disabled={!plan.configured || Boolean(busy)}/>
+                : <Link href={localizedPath('billing', locale)} className="button button-outline button-full">{copy.manageSubscription}</Link>
+            ) : <button onClick={() => checkout(plan.code, 'plan')} disabled={loading || !plan.configured || Boolean(busy)} className="button button-full button-dark">
+              {busy === plan.code ? <LoaderCircle size={15} className="spin"/> : <ArrowUpRight size={15}/>}
+              {plan.configured ? label.choose : copy.unavailable}
+            </button>}
+          </article>;
+        })}
+      </div>
+      <p className="pricing-footnote">{copy.successfulSwap}<br/>{hasLivePlans ? copy.automatic : copy.notOpen} {copy.expiry}</p>
+    </>}
+    {error && <div role="alert" className="inline-notice">
+      <CircleAlert size={14} style={{ verticalAlign: 'middle', marginRight: 7 }}/>{error}
+      {pending && catalog.provider !== 'whop' && <button className="button button-outline" onClick={cancelPending}>{copy.cancelPending}</button>}
+    </div>}
+    {!packsOnly && <div className="pricing-or"><span>{copy.or}</span><p>{copy.preferPack}</p></div>}
+    <section className="credit-packs-section" aria-labelledby="credit-packs-heading">
+      <div className="section-heading"><div>
+        <div className="eyebrow">{copy.packTag}</div>
+        <h2 id="credit-packs-heading">{copy.packs}</h2>
+        <p>{copy.packIntro}</p>
+      </div></div>
+      <div className="credit-packs-grid">
+        {catalog.creditPacks.map(pack => {
+          const credits = pack.credits?.toLocaleString(locale) ?? '';
+          return <article key={pack.code} className="credit-pack-card">
+            <div className="pack-icon"><Zap size={24}/></div>
+            <span className="tiny-tag">{pack.code === 'large' ? copy.large : copy.small}</span>
+            <h3>{credits} <span>{copy.credits}</span></h3>
+            <div className="pack-price">{price(pack.amount ?? 0, pack.currency ?? 'USD')}<small>{copy.once}</small></div>
+            <ul>{copy.packBenefits.map(benefit => <li key={benefit}><Check size={17}/>{benefit}</li>)}</ul>
+            <button className="button button-dark button-full" disabled={!pack.configured || Boolean(busy)} onClick={() => checkout(pack.code, 'pack')}>
+              {busy === pack.code ? copy.opening : pack.configured ? copy.buy(credits) : copy.unavailable}
+              <ArrowUpRight size={17}/>
+            </button>
+          </article>;
+        })}
+      </div>
+      <p className="pricing-footnote">{copy.packNote}</p>
+    </section>
+  </div>;
 }

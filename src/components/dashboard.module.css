@@ -1,0 +1,21 @@
+.shell h1, .shell :global(.setting-row) span {
+  overflow-wrap: anywhere;
+}
+
+.shell :global(.dashboard-nav) a {
+  min-width: 0;
+}
+
+@media (max-width: 430px) {
+  .shell :global(.creations-toolbar) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .shell :global(.dashboard-nav) a {
+    padding-inline: 5px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}

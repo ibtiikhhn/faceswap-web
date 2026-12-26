@@ -1,10 +1,11 @@
 import { getPool, withTransaction } from '@/server/db';
+import { localizedPath, type Locale } from '@/lib/localization';
 import { HttpError } from '@/server/http';
 import { getPaddle, requirePaddle, paddleCustomerColumn } from './api';
 import { recoverPaddleCheckout, checkoutFailureState, providerErrorCode } from './recovery';
 import { offers } from './catalog';
 
-export async function createPaddleCheckout(userId: string, code: string, kind: 'subscription' | 'pack') {
+export async function createPaddleCheckout(userId: string, code: string, kind: 'subscription' | 'pack', locale: Locale = 'en') {
   const settings = requirePaddle();
   const offer = offers.find(o => o.code === code && o.kind === kind);
   if (!offer) throw new HttpError(400, 'Choose a valid offer.', 'invalid_offer');
@@ -32,7 +33,8 @@ export async function createPaddleCheckout(userId: string, code: string, kind: '
     const inserted=await tx.query<{id:string}>('insert into app.paddle_checkouts(user_id,kind,code,price_id,credits,environment) values($1,$2,$3,$4,$5,$6) returning id',[userId,kind,code,priceId,offer.credits,settings.PADDLE_ENVIRONMENT]);
     return {id:inserted.rows[0].id,transactionId:null};
   });
-  if (intent.transactionId) return {url:`/checkout?transaction=${encodeURIComponent(intent.transactionId)}`};
+  const checkoutUrl = (id: string) => `${localizedPath('checkout', locale)}?transaction=${encodeURIComponent(id)}`;
+  if (intent.transactionId) return { url: checkoutUrl(intent.transactionId) };
   let stage:'customer'|'transaction'|'persist'='customer';
   try {
     const user=(await pool.query<{email:string;paddle_customer_id:string|null}>(`select email,${paddleCustomerColumn()} as paddle_customer_id from app.users where id=$1`,[userId])).rows[0];
@@ -47,7 +49,7 @@ export async function createPaddleCheckout(userId: string, code: string, kind: '
     const transaction=await paddle.transactions.create({items:[{priceId,quantity:1}],customerId,collectionMode:'automatic',customData:{checkout_id:intent.id}});
     stage='persist';
     await pool.query("update app.paddle_checkouts set transaction_id=$2,state='ready' where id=$1",[intent.id,transaction.id]);
-    return {url:`/checkout?transaction=${encodeURIComponent(transaction.id)}`};
+    return { url: checkoutUrl(transaction.id) };
   } catch (error) {
     // A timeout may hide a successful remote creation. Never retry blindly.
     const state=checkoutFailureState(error,stage);

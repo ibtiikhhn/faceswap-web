@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { localizedPath, type Locale } from '@/lib/localization';
 import { plannedReturning } from '@/server/db/d1/plan';
 import { getPool,withTransaction } from '@/server/db';
 import { HttpError } from '@/server/http';
@@ -6,7 +7,7 @@ import { getWhop } from './client';
 import { requireWhop,safeWhopUrl } from './settings';
 import { whopOffers,whopPlanInput } from './catalog';
 
-export async function createWhopCheckout(userId:string,code:string,kind:'subscription'|'pack') {
+export async function createWhopCheckout(userId:string,code:string,kind:'subscription'|'pack',locale:Locale='en') {
  const {environment,accountId}=requireWhop();
  const offer=whopOffers.find(o=>o.code===code && o.kind===kind);
  if(!offer)throw new HttpError(400,'Choose a valid offer.','invalid_offer');
@@ -29,7 +30,10 @@ export async function createWhopCheckout(userId:string,code:string,kind:'subscri
  });
  if(intent.purchase_url)return {url:safeWhopUrl(intent.purchase_url)};
  // A retry after a timeout uses the same provider idempotency key, never a second purchase intent.
- const configuration=await client.checkoutConfigurations.create({account_id:accountId,plan_id:planId,mode:'payment',metadata:{checkout_id:intent.id},redirect_url:`${new URL(process.env.APP_URL??'http://localhost:3000').origin}/dashboard/billing?checkout=success&transaction=${intent.id}`},{idempotencyKey:`swapthisface:${environment}:${intent.id}`});
+ const redirect = new URL(localizedPath('billing', locale), process.env.APP_URL ?? 'http://localhost:3000');
+ redirect.searchParams.set('checkout', 'success');
+ redirect.searchParams.set('transaction', intent.id);
+ const configuration=await client.checkoutConfigurations.create({account_id:accountId,plan_id:planId,mode:'payment',metadata:{checkout_id:intent.id},redirect_url:redirect.href},{idempotencyKey:`swapthisface:${environment}:${intent.id}`});
  const url=safeWhopUrl(configuration.purchase_url);
  await pool.query("update app.whop_checkouts set configuration_id=$2,purchase_url=$3,state='ready' where id=$1 and state='creating'",[intent.id,configuration.id,url]);
  return {url};

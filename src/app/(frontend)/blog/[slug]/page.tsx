@@ -16,10 +16,9 @@ export async function generateMetadata({params}:Props){
  const {slug}=await params; const {post}=await getPublishedPost(slug);
  if(!post)return {title:'Article not found',robots:{index:false,follow:false}};
  const title=post.seoTitle?.trim()||post.title; const description=post.seoDescription?.trim()||post.summary;
- const metadata=pageMetadata(title,description,`/blog/${encodeURIComponent(post.slug)}`);
- const canonical=httpUrl(post.canonicalUrl)??absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`);
+ const metadata=pageMetadata(title,description,`/blog/${encodeURIComponent(post.slug)}`,post.canonicalUrl);
  const image=httpUrl(post.socialImage)??httpUrl(post.cover.url);
- return {...metadata,alternates:{canonical},openGraph:{...metadata.openGraph,type:'article',url:canonical,
+ return {...metadata,openGraph:{...metadata.openGraph,type:'article',
    publishedTime:post.publishedAt??undefined,modifiedTime:post.updatedAt??undefined,...(image?{images:[{url:image}]}:{})},
    twitter:{...metadata.twitter,card:image?'summary_large_image' as const:'summary' as const,...(image?{images:[image]}:{})}};
 }

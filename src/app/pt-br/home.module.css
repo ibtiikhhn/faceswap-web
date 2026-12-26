@@ -1,0 +1,49 @@
+.home h2 { text-wrap: balance; }
+.home :global(.section-heading) h2 { max-width: 660px; }
+.home :global(.section-heading) > p { flex: 0 1 355px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.card img, .lesson img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: 18px;
+}
+.card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 21px;
+  margin: 18px 0 10px;
+}
+.card:hover h3, .lesson a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.card p, .lesson p { font-size: 16px; line-height: 1.75; color: var(--muted); }
+.lesson {
+  padding-block: clamp(40px, 6vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(180px, 330px) minmax(0, 510px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 84px);
+}
+.lesson h2 { margin: 16px 0; }
+.lesson p { margin-bottom: 14px; }
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr; gap: 36px; }
+  .home :global(.section-heading) > p { flex: initial; }
+  .card img { max-height: 380px; }
+}
+@media (max-width: 600px) {
+  .lesson { grid-template-columns: 1fr; }
+  .lesson img { aspect-ratio: 5 / 4; }
+}
+@media (max-width: 390px) {
+  .home :global(.showcase-scenes) button { padding: 4px; }
+  .home :global(.showcase-scenes) button span { display: none; }
+}

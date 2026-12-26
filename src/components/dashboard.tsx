@@ -1,19 +1,205 @@
 'use client';
-import { useEffect,useState } from 'react';
+
+import { Suspense, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard,History,CreditCard,Settings,ArrowUpRight,ImageIcon,LoaderCircle,Download,Trash2,Zap,LogOut,ShieldCheck,CircleAlert } from './icons';
-import { api,errorMessage } from './api-client';
-
+import {
+  LayoutDashboard, History, CreditCard, Settings, ArrowUpRight, ImageIcon,
+  LoaderCircle, Trash2, Zap, LogOut, ShieldCheck, CircleAlert,
+} from './icons';
+import { api, ApiError, errorMessage } from './api-client';
 import { useAccount } from './account-provider';
+import { dashboardCopy } from './dashboard-copy';
+import { useDashboardLogin } from './dashboard-login';
+import { planNamePt, planStatusPt } from './billing-copy';
 import type { Account } from '@/lib/account-presentation';
+import { localizedPath, type Locale } from '@/lib/localization';
+import styles from './dashboard.module.css';
 
-const nav=[{href:'/dashboard',label:'Overview',icon:LayoutDashboard},{href:'/dashboard/history',label:'My creations',icon:History},{href:'/dashboard/billing',label:'Plan & credits',icon:CreditCard},{href:'/dashboard/settings',label:'Settings',icon:Settings}];
-export function DashboardShell({children}:{children:React.ReactNode}){const path=usePathname();return <div className="wrap dashboard-wrap"><aside className="dashboard-sidebar"><p className="sidebar-title">YOUR WORKSPACE</p><nav className="dashboard-nav" aria-label="Account navigation">{nav.map(item=><Link key={item.href} href={item.href} className={path===item.href?'active':''} aria-current={path===item.href?'page':undefined}><item.icon size={16}/>{item.label}</Link>)}</nav></aside><div className="dashboard-content">{children}</div></div>;}
-export function AccountGate({account,error,loading,children}:{account:Account|null;error:string;loading:boolean;children:React.ReactNode}){if(loading)return <div className="loading-line"><LoaderCircle className="spin" size={17}/>Opening your workspace…</div>;if(error)return <div className="empty-state"><div className="empty-icon"><CircleAlert/></div><h2>Your workspace isn’t ready yet.</h2><p>{error}</p><Link href="/face-swap" className="button button-outline">Back to the studio</Link></div>;if(!account?.authenticated&&!account?.user)return <div className="empty-state"><div className="empty-icon"><ImageIcon/></div><h2>Make a little space for your ideas.</h2><p>Sign in with Google to see your creations, manage your subscription, and keep your favorite results together.</p><Link href="/login" className="button button-dark">Sign in with Google <ArrowUpRight size={15}/></Link></div>;return <>{children}</>;}
-function creditCount(account:Account|null){return typeof account?.credits==='number'?account.credits:account?.credits?.available??0;}
-export function DashboardOverview(){const state=useAccount();return <><div className="page-header"><div className="eyebrow">YOUR CREATIVE HOME</div><h1>{state.account?.user?.name?`Hello, ${state.account.user.name.split(' ')[0]}.`:'Room for a new possibility.'}</h1><p>Your saved results, available credits, and subscription at a glance.</p></div><AccountGate {...state}><div className="metrics-grid"><Metric title="Available credits" value={String(creditCount(state.account))} caption="Ready for your next creation" icon={<Zap size={15}/>}/><Metric title="Your subscription" value={state.account?.subscription?.status==='active'?'Active':'No plan'} caption={state.account?.subscription?.planCode??'Choose a plan to keep creating'} icon={<CreditCard size={15}/>}/><Metric title="Photo privacy" value="Private" caption="Not published in a public gallery" icon={<ShieldCheck size={15}/>}/></div><div className="panel"><h2>Where will you go next?</h2><p>Try a new look or revisit an old favorite. Your studio is ready when you are.</p><Link href="/face-swap" className="button button-lime">Create a face swap <ArrowUpRight size={15}/></Link></div><div className="panel"><h2>Keep the ones you love.</h2><p>Your results stay in your history until you delete them. Download a copy of your favorites whenever you like.</p><Link href="/dashboard/history" className="text-link" style={{marginTop:14}}>View my creations <ArrowUpRight size={14}/></Link></div></AccountGate></>;}
-function Metric({title,value,caption,icon}:{title:string;value:string;caption:string;icon:React.ReactNode}){return <div className="metric-card"><div className="metric-label">{title}{icon}</div><div className="metric-value">{value}</div><div className="metric-caption">{caption}</div></div>;}
 export { HistoryPage } from './creation-history';
 export { BillingPage } from './billing-page';
-export function SettingsPage(){const state=useAccount();const [error,setError]=useState('');const [busy,setBusy]=useState('');async function logout(){setBusy('logout');try{await api('/api/auth/sign-out',{method:'POST',body:'{}'});window.location.assign('/');}catch(e){setError(errorMessage(e));setBusy('');}}async function deleteAccount(){if(!window.confirm('Request account deletion? Your saved photos will be removed and access disabled. Any active subscription must have ended first. Remaining account records require review by support.'))return;setBusy('delete');try{await api('/api/account/deletion',{method:'POST'});window.location.assign('/');}catch(e){setError(errorMessage(e));setBusy('');}}return <><div className="page-header"><div className="eyebrow">MAKE YOURSELF AT HOME</div><h1>The personal details.</h1><p>Your account and privacy, in your hands.</p></div><AccountGate {...state}><div className="panel" style={{marginTop:0}}><h2>Your account</h2><div className="setting-row">Name<span>{state.account?.user?.name??'—'}</span></div><div className="setting-row">Email<span>{state.account?.user?.email??'—'}</span></div><div className="setting-row">Sign-in method<span>Google</span></div><button className="button button-outline" disabled={Boolean(busy)} onClick={logout}><LogOut size={15}/>Sign out</button></div><div className="panel"><h2>Your photos stay yours.</h2><p>Your uploaded photos and results are stored privately without automatic expiry. Use your creations to manage saved results, or contact support to request removal of source and target photos.</p><Link href="/dashboard/history" className="text-link" style={{marginTop:15}}>Manage saved photos <ArrowUpRight size={14}/></Link></div><div className="panel"><h2>Delete your account</h2><p>Cancel renewal from your billing page and wait for the active subscription to end, or contact support for help. A deletion request disables access and schedules photos for removal. Remaining account and payment records require a separate review.</p><button className="button button-outline danger-button" disabled={Boolean(busy)} onClick={deleteAccount}>{busy==='delete'?<LoaderCircle size={15} className="spin"/>:<Trash2 size={15}/>}Request account deletion</button>{error&&<div className="inline-notice" role="alert">{error}</div>}</div></AccountGate></>;}
+
+type Localized = { locale?: Locale };
+type WithChildren = Localized & { children: ReactNode };
+
+const sections = [
+  { page: 'dashboard', icon: LayoutDashboard },
+  { page: 'history', icon: History },
+  { page: 'billing', icon: CreditCard },
+  { page: 'settings', icon: Settings },
+] as const;
+
+export function DashboardShell({ children, locale = 'en' }: WithChildren) {
+  const path = usePathname();
+  const text = dashboardCopy[locale];
+  return <div className={`wrap dashboard-wrap ${styles.shell}`}>
+    <aside className="dashboard-sidebar">
+      <p className="sidebar-title">{text.workspace}</p>
+      <nav className="dashboard-nav" aria-label={text.navigation}>
+        {sections.map(({ page, icon: Icon }) => {
+          const href = localizedPath(page, locale);
+          return <Link key={page} href={href} className={path === href ? 'active' : ''} aria-current={path === href ? 'page' : undefined}>
+            <Icon size={16} />{text[page]}
+          </Link>;
+        })}
+      </nav>
+    </aside>
+    <div className="dashboard-content">
+      <Suspense fallback={<p role="status" className="loading-line">{text.loading}</p>}>{children}</Suspense>
+    </div>
+  </div>;
+}
+
+function SignInLink({ locale }: { locale: Locale }) {
+  const href = useDashboardLogin(locale);
+  return <Link href={href} className="button button-dark">
+    {dashboardCopy[locale].login} <ArrowUpRight size={15} />
+  </Link>;
+}
+
+type GateProps = WithChildren & { account: Account | null; error: string; loading: boolean };
+
+export function AccountGate({ account, error, loading, children, locale = 'en' }: GateProps) {
+  const text = dashboardCopy[locale];
+  if (loading) return <div role="status" className="loading-line"><LoaderCircle className="spin" size={17} />{text.loading}</div>;
+  if (error) return <div className="empty-state" role="alert">
+    <div className="empty-icon"><CircleAlert /></div>
+    <h2>{text.loadError}</h2>
+    <p>{text.loadAdvice(error)}</p>
+    <Link href={localizedPath('editor', locale)} className="button button-outline">{text.back}</Link>
+  </div>;
+  if (!account?.authenticated && !account?.user) return <div className="empty-state">
+    <div className="empty-icon"><ImageIcon /></div>
+    <h2>{text.guestHeading}</h2>
+    <p>{text.guestIntro}</p>
+    <SignInLink locale={locale} />
+  </div>;
+  return <>{children}</>;
+}
+
+function subscriptionDetails(account: Account | null, locale: Locale) {
+  const sub = account?.subscription;
+  if (locale === 'en') return {
+    value: sub?.status === 'active' ? 'Active' : 'No plan',
+    caption: sub?.planCode ?? 'Choose a plan to keep creating',
+  };
+  const value = planStatusPt(sub?.status);
+  if (!sub) return { value, caption: 'Você pode comprar créditos avulsos.' };
+  const name = planNamePt(sub.planCode, account?.billingProvider);
+  const end = sub.currentPeriodEnd && new Date(sub.currentPeriodEnd);
+  if (end && Number.isFinite(end.getTime()) && ['active', 'trialing'].includes(sub.status ?? '')) {
+    const action = sub.cancelAtPeriodEnd ? 'até' : 'com renovação em';
+    return { value, caption: `${name} ${action} ${end.toLocaleDateString(locale)}` };
+  }
+  return { value, caption: name };
+}
+
+export function DashboardOverview({ locale = 'en' }: Localized) {
+  const state = useAccount();
+  const text = dashboardCopy[locale];
+  const { account } = state;
+  const name = account?.user?.name?.trim().split(/\s+/)[0];
+  const credits = typeof account?.credits === 'number' ? account.credits : account?.credits?.available ?? 0;
+  const plan = subscriptionDetails(account, locale);
+  return <>
+    <div className="page-header">
+      <div className="eyebrow">{text.overview}</div>
+      <h1>{text.greeting(name)}</h1>
+      <p>{text.intro}</p>
+    </div>
+    <AccountGate {...state} locale={locale}>
+      <div className="metrics-grid">
+        <Metric title={text.credits} value={locale === 'en' ? String(credits) : credits.toLocaleString(locale)} caption={text.creditsHint} icon={<Zap size={15} />} />
+        <Metric title={text.subscription} {...plan} icon={<CreditCard size={15} />} />
+        <Metric title={text.privacy} value={text.private} caption={text.privateHint} icon={<ShieldCheck size={15} />} />
+      </div>
+      <div className="panel">
+        <h2>{text.createHeading}</h2>
+        <p>{text.createIntro}</p>
+        <Link href={localizedPath('editor', locale)} className="button button-lime">{text.create} <ArrowUpRight size={15} /></Link>
+      </div>
+      <div className="panel">
+        <h2>{text.resultsHeading}</h2>
+        <p>{text.resultsIntro}</p>
+        <Link href={localizedPath('history', locale)} className="text-link" style={{ marginTop: 14 }}>{text.results} <ArrowUpRight size={14} /></Link>
+      </div>
+    </AccountGate>
+  </>;
+}
+
+function Metric({ title, value, caption, icon }: { title: string; value: string; caption: string; icon: ReactNode }) {
+  return <div className="metric-card">
+    <div className="metric-label">{title}{icon}</div>
+    <div className="metric-value">{value}</div>
+    <div className="metric-caption">{caption}</div>
+  </div>;
+}
+
+type Action = 'logout' | 'delete';
+
+function actionError(error: unknown, action: Action, locale: Locale) {
+  if (locale === 'en') return errorMessage(error);
+  if (error instanceof ApiError) {
+    if (error.code === 'active_subscription') return 'Cancele a renovação em Plano e créditos e aguarde o fim da assinatura antes de excluir a conta.';
+    if (error.status === 401) return 'Sua sessão expirou. Entre novamente para continuar.';
+    if (error.status === 429) return 'Você fez várias tentativas. Aguarde um momento e tente de novo.';
+  }
+  return action === 'delete'
+    ? 'Não foi possível solicitar a exclusão da conta. Tente novamente ou fale com o suporte.'
+    : 'Não foi possível sair da conta. Confira a conexão e tente novamente.';
+}
+
+export function SettingsPage({ locale = 'en' }: Localized) {
+  const state = useAccount();
+  const text = dashboardCopy[locale];
+  const [error, setError] = useState<{ action: Action; message: string } | null>(null);
+  const [busy, setBusy] = useState<Action | null>(null);
+  async function submit(action: Action) {
+    if (busy || (action === 'delete' && !window.confirm(text.confirmDeletion))) return;
+    setBusy(action);
+    setError(null);
+    try {
+      if (action === 'logout') await api('/api/auth/sign-out', { method: 'POST', body: '{}' });
+      else await api('/api/account/deletion', { method: 'POST' });
+      window.location.assign(localizedPath('home', locale));
+    } catch (e) {
+      setError({ action, message: actionError(e, action, locale) });
+      setBusy(null);
+    }
+  }
+  return <>
+    <div className="page-header">
+      <div className="eyebrow">{text.settingsLabel}</div>
+      <h1>{text.settingsHeading}</h1>
+      <p>{text.settingsIntro}</p>
+    </div>
+    <AccountGate {...state} locale={locale}>
+      <div className="panel" style={{ marginTop: 0 }}>
+        <h2>{text.account}</h2>
+        <div className="setting-row">{text.name}<span>{state.account?.user?.name ?? '—'}</span></div>
+        <div className="setting-row">{text.email}<span>{state.account?.user?.email ?? '—'}</span></div>
+        <div className="setting-row">{text.method}<span>Google</span></div>
+        <button className="button button-outline" disabled={Boolean(busy)} onClick={() => submit('logout')}>
+          {busy === 'logout' ? <LoaderCircle size={15} className="spin" /> : <LogOut size={15} />}{text.logout}
+        </button>
+        {error?.action === 'logout' && <div className="inline-notice" role="alert">{error.message}</div>}
+      </div>
+      <div className="panel">
+        <h2>{text.photos}</h2>
+        <p>{text.photosIntro}</p>
+        <Link href={localizedPath('history', locale)} className="text-link" style={{ marginTop: 15 }}>{text.manage} <ArrowUpRight size={14} /></Link>
+      </div>
+      <div className="panel">
+        <h2>{text.deletion}</h2>
+        <p>{text.deletionIntro}</p>
+        {locale === 'pt-BR' && <p>
+          <Link className="text-link" href={localizedPath('billing', locale)}>Gerenciar plano e créditos <ArrowUpRight size={14} /></Link>
+        </p>}
+        <button className="button button-outline danger-button" disabled={Boolean(busy)} onClick={() => submit('delete')}>
+          {busy === 'delete' ? <LoaderCircle size={15} className="spin" /> : <Trash2 size={15} />}{text.deleteAccount}
+        </button>
+        {error?.action === 'delete' && <div className="inline-notice" role="alert">{error.message}</div>}
+      </div>
+    </AccountGate>
+  </>;
+}
