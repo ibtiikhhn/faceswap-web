@@ -103,6 +103,12 @@ export function Footer({ locale = 'en' }: LocaleProps) {
         <Link href={localizedPath('home', locale)}>Face swap online</Link>
         <Link href={localizedPath('editor', locale)}>Trocar rosto em foto</Link>
         <Link href={localizedPath('guide', locale)}>Como colocar meu rosto em outra foto</Link>
+        <Link href={localizedPath('apps', locale)}>Apps para trocar o rosto</Link>
+      </nav>
+      <nav aria-label="Fotos com IA"><strong>Fotos com IA</strong>
+        <Link href={localizedPath('professional', locale)}>Foto profissional</Link>
+        <Link href={localizedPath('prompts', locale)}>Prompts para retratos</Link>
+        <Link href={localizedPath('birthday', locale)}>Foto de aniversário</Link>
       </nav>
       <nav aria-label="Conta"><strong>Conta</strong>
         <Link href={localizedPath('dashboard', locale)}>Minha conta</Link>

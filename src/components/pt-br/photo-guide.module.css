@@ -163,3 +163,7 @@
     margin-top: 16px;
   }
 }
+.cafe { display: grid; grid-template-columns: 1fr 1fr; margin: 22px 0; gap: 14px; }
+.cafe figure { margin: 0; font-size: 14px; font-weight: 600; }
+.cafe img { width: 100%; height: auto; border-radius: var(--radius); }
+.more { margin-top: 22px; }

@@ -47,3 +47,8 @@
   .home :global(.showcase-scenes) button { padding: 4px; }
   .home :global(.showcase-scenes) button span { display: none; }
 }
+.explore { padding-bottom: 48px; }
+.explore > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.explore a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px; border-radius: var(--radius); background: var(--canvas); font-weight: 600; }
+.explore a:hover { background: var(--lime); }
+@media (max-width: 700px) { .explore > div { grid-template-columns: 1fr; } }

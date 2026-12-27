@@ -2,16 +2,14 @@ import { templateCategories } from '@/content/template-categories';
 import type { MetadataRoute } from 'next';
 import { getPublishedPostSitemapEntries } from '@/server/cms';
 import { absoluteUrl, httpUrl, publicIndexingEnabled } from '@/lib/seo';
-import { locales, localizedPath, translatedPages } from '@/lib/localization';
+import { brazilianLandingPages, localizedPath } from '@/lib/localization';
 export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!publicIndexingEnabled()) return [];
   const posts = await getPublishedPostSitemapEntries();
   return [
     ...['/', '/face-swap', '/realistic-face-swap', '/multiple-face-swap', '/face-changer', '/custom-face-swap', '/face-edit', '/face-morph', '/examples', '/templates', '/face-swap-for-memes', '/pricing', '/blog', '/privacy', '/terms', '/refunds'].map(path => ({ url: absoluteUrl(path) })),
-    ...locales.filter(locale => locale !== 'en').flatMap(locale =>
-      translatedPages.map(page => ({ url: absoluteUrl(localizedPath(page, locale)) }))
-    ),
+    ...brazilianLandingPages.map(page => ({ url: absoluteUrl(localizedPath(page, 'pt-BR')) })),
     ...templateCategories.map(category => ({ url: absoluteUrl('/templates/' + category.slug) })),
     ...posts.flatMap(post => {
       const url = absoluteUrl(`/blog/${encodeURIComponent(post.slug)}`);

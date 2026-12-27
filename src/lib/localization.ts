@@ -9,6 +9,10 @@ const paths = {
   home: { en: '/', 'pt-BR': '/pt-br' },
   editor: { en: '/face-swap', 'pt-BR': '/pt-br/trocar-rosto-em-foto' },
   guide: { en: photoSwapGuidePath, 'pt-BR': '/pt-br/como-colocar-meu-rosto-em-outra-foto' },
+  apps: { en: '/blog/best-face-swap-tools', 'pt-BR': '/pt-br/melhores-apps-para-trocar-rosto' },
+  professional: { en: '/templates/professional-headshots', 'pt-BR': '/pt-br/foto-profissional-com-ia' },
+  birthday: { en: '/templates/birthday', 'pt-BR': '/pt-br/foto-de-aniversario-com-ia' },
+  prompts: { en: null, 'pt-BR': '/pt-br/prompt-para-foto-profissional' },
   pricing: { en: '/pricing', 'pt-BR': '/pt-br/planos' },
   login: { en: '/login', 'pt-BR': '/pt-br/entrar' },
   dashboard: { en: '/dashboard', 'pt-BR': '/pt-br/painel' },
@@ -16,13 +20,17 @@ const paths = {
   billing: { en: '/dashboard/billing', 'pt-BR': '/pt-br/painel/creditos' },
   settings: { en: '/dashboard/settings', 'pt-BR': '/pt-br/painel/configuracoes' },
   checkout: { en: '/checkout', 'pt-BR': '/pt-br/pagamento' },
-} as const satisfies Record<string, Record<Locale, string>>;
+} as const satisfies Record<string, Record<Locale, string | null>>;
 export type LocalizedPage = keyof typeof paths;
-export const translatedPages = ['home', 'editor', 'guide'] as const satisfies readonly LocalizedPage[];
+export const translatedPages = ['home', 'editor', 'guide', 'apps', 'professional', 'birthday'] as const satisfies readonly LocalizedPage[];
 export type TranslatedPage = typeof translatedPages[number];
 
+export const brazilianLandingPages = [...translatedPages, 'prompts'] as const;
+export type BrazilianLandingPage = typeof brazilianLandingPages[number];
+
 export function localizedPath(page: LocalizedPage, locale: Locale): string {
-  return paths[page][locale];
+  // A language switch from an original local article leads back to the locale home.
+  return paths[page][locale] ?? paths.home[locale];
 }
 
 export function localizedRoute(pathname: string) {

@@ -1,8 +1,8 @@
-import { localizedPath, type TranslatedPage } from '@/lib/localization';
-import { absoluteUrl, serializeJsonLd, siteName } from '@/lib/seo';
+import { localizedPath, type BrazilianLandingPage } from '@/lib/localization';
+import { absoluteUrl, serializeJsonLd, siteName, socialPreview } from '@/lib/seo';
 
 interface Props {
-  page: TranslatedPage;
+  page: BrazilianLandingPage;
   headline: string;
   description: string;
   faq: readonly { question: string; answer: string }[];
@@ -10,23 +10,26 @@ interface Props {
 
 export function StructuredData({ page, headline, description, faq }: Props) {
   const url = absoluteUrl(localizedPath(page, 'pt-BR'));
+  const image = socialPreview('pt-BR', page).url;
   const publisher = { '@type': 'Organization', name: siteName, url: absoluteUrl('/') };
   const main = page === 'home'
-    ? { '@type': 'WebPage', name: headline, isPartOf: { '@id': absoluteUrl('/#website') }, image: absoluteUrl('/images/examples/paris-result.webp') }
+    ? { '@type': 'WebPage', name: headline, isPartOf: { '@id': absoluteUrl('/#website') }, image }
     : page === 'editor'
     ? {
         '@type': 'WebApplication',
         name: headline,
         applicationCategory: 'MultimediaApplication',
         operatingSystem: 'Web',
-        image: absoluteUrl('/images/examples/city-result.webp'),
+        image,
       }
+    : page === 'professional' || page === 'birthday'
+    ? { '@type': 'CollectionPage', name: headline, image }
     : {
         '@type': 'Article',
         headline,
         author: publisher,
         mainEntityOfPage: url,
-        image: absoluteUrl('/images/examples/paris-result.webp'),
+        image,
       };
   const data = {
     '@context': 'https://schema.org',

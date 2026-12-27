@@ -4,7 +4,7 @@ import { localizedPath } from '@/lib/localization';
 import { pageMetadata } from '@/lib/seo';
 
 const headline = 'Como colocar meu rosto em outra foto';
-const description = 'Aprenda a colocar seu rosto em outra foto com uma selfie. Siga o exemplo de Paris, ajuste o ângulo e salve a montagem no Android, no iPhone ou no computador.';
+const description = 'Veja como colocar seu rosto em outra foto com IA. Siga dois exemplos, combine a selfie com a pose e salve a montagem no Android, iPhone ou PC.';
 export const metadata = pageMetadata(`${headline} pelo celular ou PC`, description, localizedPath('guide', 'pt-BR'));
 
 export default function GuidePage() {

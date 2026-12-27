@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateMetadata as blogMetadata } from '@/app/(frontend)/blog/[slug]/page';
 import sitemap from '@/app/(frontend)/sitemap';
-import { localizedPath, localizedRoute, supportedLocale, switchedPath, translatedPages } from '@/lib/localization';
+import { brazilianLandingPages, localizedPath, localizedRoute, supportedLocale, switchedPath, translatedPages } from '@/lib/localization';
 import { photoSwapGuideSlug } from '@/lib/photo-swap-guide';
 import { pageMetadata } from '@/lib/seo';
 import { PhotoGuide, photoGuideFaq } from '@/components/pt-br/photo-guide';
@@ -15,6 +15,7 @@ vi.mock('@/server/cms', () => ({
   }),
   getPublishedPostSitemapEntries: async () => [
     { slug: photoSwapGuideSlug, updatedAt: '2026-01-01' },
+    { slug: 'best-face-swap-tools', updatedAt: '2026-01-01' },
     { slug: 'other', canonicalUrl: '/elsewhere', updatedAt: '2026-01-01' },
   ],
 }));
@@ -47,7 +48,7 @@ describe('locale and canonical links', () => {
   });
 
   it('omits unpaired, utility and noncanonical page alternates', () => {
-    for (const path of ['/blog/unrelated', '/pt-br/entrar', '/pt-br/planos', '/pricing', '/pt-br/painel', '/pt-br/painel/creditos', '/pt-br/pagamento']) {
+    for (const path of [localizedPath('prompts', 'pt-BR'), '/blog/unrelated', '/pt-br/entrar', '/pt-br/planos', '/pricing', '/pt-br/painel', '/pt-br/painel/creditos', '/pt-br/pagamento']) {
       expect(pageMetadata('Title', 'Summary', path).alternates?.languages).toBeUndefined();
     }
     const meta = pageMetadata('Title', 'Summary', localizedPath('guide', 'en'), '/other-post');
@@ -62,7 +63,7 @@ describe('locale and canonical links', () => {
         expect(urls.filter(url => url === origin + localizedPath(page, locale))).toHaveLength(1);
       }
     }
-    expect(urls.filter(url => url.startsWith(origin + '/pt-br')).sort()).toEqual(translatedPages.map(page => origin + localizedPath(page, 'pt-BR')).sort());
+    expect(urls.filter(url => url.startsWith(origin + '/pt-br')).sort()).toEqual(brazilianLandingPages.map(page => origin + localizedPath(page, 'pt-BR')).sort());
     expect(urls).not.toContain(origin + '/blog/other');
     vi.stubEnv('APP_ENV', 'staging');
     expect(await sitemap()).toEqual([]);

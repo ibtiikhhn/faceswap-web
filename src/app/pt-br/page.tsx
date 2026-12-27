@@ -12,8 +12,8 @@ import styles from './home.module.css';
 const editor = localizedPath('editor', 'pt-BR');
 const guide = localizedPath('guide', 'pt-BR');
 const headline = 'Face swap online com IA';
-const description = 'Veja como funciona a troca de rosto com IA. Compare o antes e o depois, escolha um modelo ou use suas próprias fotos. A primeira montagem é grátis.';
-export const metadata = pageMetadata('Face swap online com IA | Troca de rosto em fotos', description, localizedPath('home', 'pt-BR'));
+const description = 'Quer trocar de rosto em uma foto? Faça face swap online com IA usando duas imagens ou escolha um modelo. Primeira troca grátis, sem cadastro.';
+export const metadata = pageMetadata('Face swap online com IA | Troca de rosto grátis na 1ª foto', description, localizedPath('home', 'pt-BR'));
 
 const examples = [
   {
@@ -35,8 +35,8 @@ const examples = [
 
 const faq = [
   {
-    question: 'O que é face swap e como funciona a troca de rosto?',
-    answer: 'Face swap é uma montagem em que a IA usa o rosto de um retrato em outra imagem. É a segunda foto que define o enquadramento, a pose e o cenário. Arraste a barra no exemplo acima para ver o que muda.',
+    question: 'Face swap e swap face são a mesma coisa?',
+    answer: 'Sim. Os dois termos se referem à troca de rosto em fotos. É uma montagem em que a IA usa o rosto de um retrato em outra imagem. É a segunda foto que define o enquadramento, a pose e o cenário. Arraste a barra no exemplo acima para ver o que muda.',
   },
   {
     question: 'Dá para fazer face swap online grátis?',
@@ -59,7 +59,7 @@ export default function BrazilianHome() {
       <div className="hero-copy">
         <div className="eyebrow"><span className="status-dot" />TROCA DE ROSTO EM FOTOS</div>
         <h1>Face swap <br /><span className="serif-word">online com IA</span></h1>
-        <p className="hero-description">Já imaginou uma foto sua em Paris? Veja a troca de rosto no exemplo, escolha uma cena ou use duas fotos da sua galeria.</p>
+        <p className="hero-description">Quer trocar de rosto com IA? Arraste a barra para comparar o antes e o depois. Escolha uma cena ou use duas fotos da sua galeria.</p>
         <div className="hero-actions">
           <Link className="button button-dark" href={editor}>Trocar rosto em foto <ArrowUpRight size={18} /></Link>
           <a className="text-link" href="#modelos">Escolher um modelo <ArrowRight size={16} /></a>
@@ -75,7 +75,7 @@ export default function BrazilianHome() {
     <section className="studio-section" id="modelos">
       <div className="wrap">
         <div className="section-heading">
-          <div><div className="eyebrow">ESCOLHA UMA CENA</div><h2>Modelos para fazer uma montagem de rosto</h2></div>
+          <div><div className="eyebrow">ESCOLHA UMA CENA</div><h2>Modelos para trocar de rosto com IA</h2></div>
           <p>Ao escolher um modelo, você já abre o editor com a segunda foto preenchida. Só falta a sua selfie.</p>
         </div>
         <div className={styles.cards}>
@@ -94,9 +94,22 @@ export default function BrazilianHome() {
       <Image src="/images/examples/paris-result.webp" width={736} height={1075} sizes="(max-width: 600px) 90vw, 340px" alt="Montagem com o rosto da selfie na foto em frente à Torre Eiffel" />
       <div>
         <div className="eyebrow">PASSO A PASSO</div>
-        <h2>Como fazer face swap pelo celular</h2>
+        <h2>Como trocar de rosto pelo celular com IA</h2>
         <p>Comece pela foto do rosto. Depois, escolha a imagem em que quer aparecer. No exemplo de Paris, veja como o ângulo da selfie influencia o resultado e aprenda a salvar a foto no Android ou no iPhone.</p>
         <Link className="text-link" href={guide}>Como colocar meu rosto em outra foto <ArrowRight size={16} /></Link>
+      </div>
+    </section>
+    <section className={`wrap ${styles.explore}`}>
+      <h2>O que você quer criar com a sua selfie?</h2>
+      <div>
+        {([
+          ['professional', 'Foto profissional para LinkedIn'],
+          ['prompts', 'Prompts para ChatGPT e Gemini'],
+          ['birthday', 'Foto de aniversário com IA'],
+          ['apps', 'Comparar apps de troca de rosto'],
+        ] as const).map(([page, label]) => <Link key={page} href={localizedPath(page, 'pt-BR')}>
+          {label} <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>)}
       </div>
     </section>
     <section className="home-faq wrap">

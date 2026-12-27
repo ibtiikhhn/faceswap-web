@@ -15,8 +15,14 @@ export function httpUrl(value: string | null | undefined) {
   try { const url = new URL(value, `${siteOrigin()}/`); return ['https:', 'http:'].includes(url.protocol) ? url.href : undefined; } catch { return undefined; }
 }
 
-function socialPreview(locale: Locale = 'en', page?: LocalizedPage) {
+export function socialPreview(locale: Locale = 'en', page?: LocalizedPage) {
   if (locale === 'pt-BR') {
+    if (page === 'professional' || page === 'prompts') {
+      return { url: absoluteUrl('/images/templates/studio-headshot.webp'), width: 720, height: 900, alt: 'Modelo de foto profissional de estúdio com blazer preto' };
+    }
+    if (page === 'birthday') {
+      return { url: absoluteUrl('/images/templates/birthday-confetti.webp'), width: 864, height: 1080, alt: 'Modelo de foto de aniversário com balões e confetes' };
+    }
     return page === 'guide' || page === 'home'
       ? { url: absoluteUrl('/images/examples/paris-result.webp'), width: 736, height: 1075, alt: 'Montagem com o rosto da selfie na foto de Paris' }
       : { url: absoluteUrl('/images/examples/city-result.webp'), width: 900, height: 1200, alt: 'Resultado da troca de rosto no retrato em um café' };
@@ -37,7 +43,7 @@ export function pageMetadata(title: string, description: string, path: string, c
   return {
     title: { absolute: title }, description, alternates: { canonical: url, languages },
     openGraph: {
-      type: route?.page === 'guide' ? 'article' : 'website',
+      type: route && ['guide', 'apps', 'prompts'].includes(route.page) ? 'article' : 'website',
       siteName, title, description, url, images: [preview],
       ...(route && route.locale !== 'en' && { locale: route.locale.replace('-', '_') }),
     },

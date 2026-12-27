@@ -8,6 +8,10 @@ const editor = localizedPath('editor', 'pt-BR');
 
 export const photoGuideFaq = [
   {
+    question: 'Como pedir para a IA colocar meu rosto em outra foto?',
+    answer: 'Neste editor, você mostra o que quer com duas imagens. Envie o rosto primeiro e a cena depois. Não precisa escrever um prompt. Se quiser manter uma roupa específica, ela precisa aparecer na segunda foto.',
+  },
+  {
     question: 'Dá para colocar meu rosto em outra foto de graça?',
     answer: 'Sim. Como visitante, você pode concluir uma troca grátis sem cadastro. Para fazer outras montagens, entre com o Google e compre créditos. Cada troca concluída usa um crédito.',
   },
@@ -73,6 +77,15 @@ export function PhotoGuide() {
         </section>
 
         <section>
+          <h2>Como colocar meu rosto em outro corpo e manter a roupa?</h2>
+          <p>No exemplo de Paris, a pose já vem da segunda foto. Agora experimente o retrato no café. Use a mesma selfie e troque apenas a segunda imagem. Compare a posição dos ombros, a gola e o cabelo nas fotos abaixo.</p>
+          <div className={styles.cafe}>
+            <figure><Image width={900} height={1200} sizes="(max-width: 700px) 44vw, 330px" src="/images/examples/city-target.webp" alt="Retrato no café antes da montagem" /><figcaption>Foto que define a pose</figcaption></figure>
+            <figure><Image width={900} height={1200} sizes="(max-width: 700px) 44vw, 330px" src="/images/examples/city-result.webp" alt="Resultado da troca de rosto no café com a mesma roupa" /><figcaption>Resultado com a selfie</figcaption></figure>
+          </div>
+          <p><Link href={editor + '?template=city'}>Usar a foto do café</Link> ou escolher um <Link href={localizedPath('professional', 'pt-BR')}>modelo para foto profissional</Link>. Se usar a foto de outra pessoa, peça autorização antes de fazer a montagem.</p>
+        </section>
+        <section>
           <h2>Como salvar a montagem de rosto na galeria ou no computador</h2>
           <dl className={styles.devices}>
             <dt>Android</dt>
@@ -84,6 +97,7 @@ export function PhotoGuide() {
           </dl>
         </section>
 
+        <p className={styles.more}>Prefere instalar um aplicativo? <Link href={localizedPath('apps', 'pt-BR')}>Compare cinco opções para trocar o rosto pelo celular</Link>.</p>
         <section className={styles.questions}>
           <h2>Dúvidas sobre como colocar o rosto em outra foto</h2>
           {photoGuideFaq.map(({ question, answer }) => (
