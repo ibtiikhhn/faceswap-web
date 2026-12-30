@@ -31,12 +31,13 @@ describe('locale and canonical links', () => {
   it.each(translatedPages)('pairs the %s in both directions with a self-canonical and English fallback', page => {
     const en = localizedPath(page, 'en');
     const pt = localizedPath(page, 'pt-BR');
-    for (const path of [en, pt]) {
-      expect(localizedRoute(path)).toEqual({ page, locale: path === en ? 'en' : 'pt-BR' });
+    const ja = ['home', 'editor', 'guide', 'apps'].includes(page) ? localizedPath(page, 'ja') : undefined;
+    for (const path of ja ? [en, pt, ja] : [en, pt]) {
+      expect(localizedRoute(path)).toEqual({ page, locale: path === en ? 'en' : path === ja ? 'ja' : 'pt-BR' });
       const meta = pageMetadata('Title', 'Summary', path);
       expect(meta.alternates).toEqual({
         canonical: origin + path,
-        languages: { en: origin + en, 'pt-BR': origin + pt, 'x-default': origin + en },
+        languages: { en: origin + en, ...(ja && { ja: origin + ja }), 'pt-BR': origin + pt, 'x-default': origin + en },
       });
       expect(meta.openGraph?.url).toBe(origin + path);
     }
@@ -64,6 +65,9 @@ describe('locale and canonical links', () => {
       }
     }
     expect(urls.filter(url => url.startsWith(origin + '/pt-br')).sort()).toEqual(brazilianLandingPages.map(page => origin + localizedPath(page, 'pt-BR')).sort());
+    expect(urls.filter(url => url.startsWith(origin + '/ja')).sort()).toEqual([
+      '/ja', '/ja/best-face-swap-apps', '/ja/face-swap', '/ja/how-to-swap-faces',
+    ].map(path => origin + path));
     expect(urls).not.toContain(origin + '/blog/other');
     vi.stubEnv('APP_ENV', 'staging');
     expect(await sitemap()).toEqual([]);
@@ -71,6 +75,8 @@ describe('locale and canonical links', () => {
 
   it('preserves supported template and payment state during language changes', () => {
     const params = new URLSearchParams('template=paris&checkout=success&transaction=txn_123&ref=unused');
+    expect(switchedPath('editor', 'ja', params)).toBe('/ja/face-swap?template=paris');
+    expect(switchedPath('billing', 'ja', params)).toBe('/ja/dashboard/billing?checkout=success&transaction=txn_123');
     expect(switchedPath('editor', 'pt-BR', params)).toBe('/pt-br/trocar-rosto-em-foto?template=paris');
     expect(switchedPath('billing', 'pt-BR', params)).toBe('/pt-br/painel/creditos?checkout=success&transaction=txn_123');
     expect(switchedPath('checkout', 'en', params)).toBe('/checkout?transaction=txn_123');

@@ -12,6 +12,12 @@ const copy = {
     skip: 'Skip to content',
     closed: 'Coming soon: photo processing and paid plans are not available yet. Explore SwapThisFace.com while we prepare for launch.',
   },
+  ja: {
+    title: 'AI顔入れ替え・顔交換',
+    description: '写真2枚で顔を入れ替えられるオンライン編集ツールです。',
+    skip: '本文へ移動',
+    closed: '現在、顔交換と有料プランの購入を一時停止しています。使い方や作例は引き続きご覧いただけます。',
+  },
   'pt-BR': {
     title: 'Trocar rosto em foto com IA',
     description: 'Use uma selfie para trocar o rosto de uma foto online. Compare o antes e o depois e baixe a montagem no celular ou no computador.',

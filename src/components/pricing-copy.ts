@@ -1,3 +1,4 @@
+import { planStatusJa } from './billing-copy';
 import type { Locale } from '@/lib/localization';
 import type { PricingPlan } from '@/lib/pricing-catalog';
 import { ApiError, errorMessage } from './api-client';
@@ -130,4 +131,24 @@ const ptBR: typeof en = {
   cancelError: () => 'Não foi possível cancelar a compra pendente. Consulte sua conta antes de tentar de novo.',
 };
 
-export const pricingCopy: Record<Locale, typeof en> = { en, 'pt-BR': ptBR };
+const ja: typeof en = {
+  sandbox: 'テスト環境です。実際の請求はなく、テスト用クレジットは本番に引き継がれません。',
+  subscriptionTag: '定期的に使う方へ', subscriptions: '定期プラン', subscriptionIntro: '更新ごとにクレジットが付与されます。', current: '契約中のプラン',
+  plan: plan => {
+    const periods: Record<string, string[]> = {week: ['週額', '週'], month: ['月額', '月'], '30 days': ['30日', '30日'], year: ['年額', '年']};
+    const [name, interval] = periods[plan.interval ?? ''] ?? ['定期', '期間'];
+    return {name: name + 'プラン', interval, description: plan.code === 'weekly' ? '短い期間にまとめて編集' : '継続的な写真編集に',
+      credits: plan.includedCredits != null ? `1契約期間あたり${plan.includedCredits}クレジット` : '読み込み中…', choose: name + 'プランを選ぶ'};
+  },
+  priceAtCheckout: '決済時に表示', comingSoon: '準備中', features: ['写真1枚につき1人の顔交換', '非公開の写真と作成履歴', '結果のダウンロード', 'クレジットの追加購入', 'いつでも自動更新を停止可能'],
+  ends: '終了日', renews: '更新日', afterPeriod: '契約期間の終了後', status: planStatusJa, managePlan: 'プランを管理', manageSubscription: '契約を管理', unavailable: '現在利用できません',
+  successfulSwap: '顔交換が成功すると1クレジットを消費します。失敗時は返却されます。', notOpen: '現在購入できません。表示は米ドルで、税額は決済時に表示されます。',
+  automatic: '定期プランは自動更新されます。マイページで自動更新を停止できます。', expiry: '定期プランのクレジットは契約期間ごとに失効します。',
+  cancelled: '保留中の決済をキャンセルしました。', cancelPending: '保留中の決済をキャンセル', or: 'または', preferPack: '買い切りをご希望ですか？',
+  packTag: '必要な分だけ購入', packs: 'クレジットパック', packIntro: '定期契約や自動更新はありません。購入分はいつでも使えます。',
+  large: 'まとめて購入', small: '少しだけ追加', credits: 'クレジット', once: '1回払い', packBenefits: ['有効期限なし', '定期契約なしでも利用可能', '成功した顔交換1回につき1クレジット'],
+  opening: '決済画面を開いています…', buy: credits => `${credits}クレジットを購入`, packNote: '米ドル表示です。税額は決済時に表示されます。自動更新はありません。',
+  loadError: () => '料金を読み込めませんでした。', checkoutError: () => '決済を開始できませんでした。契約状況をご確認ください。', cancelError: () => 'キャンセルできませんでした。購入履歴をご確認ください。',
+};
+
+export const pricingCopy: Record<Locale, typeof en> = { en, ja, 'pt-BR': ptBR };

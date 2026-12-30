@@ -11,7 +11,7 @@ import { api, ApiError, errorMessage } from './api-client';
 import { useAccount } from './account-provider';
 import { dashboardCopy } from './dashboard-copy';
 import { useDashboardLogin } from './dashboard-login';
-import { planNamePt, planStatusPt } from './billing-copy';
+import { planNameJa, planStatusJa, planNamePt, planStatusPt } from './billing-copy';
 import type { Account } from '@/lib/account-presentation';
 import { localizedPath, type Locale } from '@/lib/localization';
 import styles from './dashboard.module.css';
@@ -83,6 +83,11 @@ function subscriptionDetails(account: Account | null, locale: Locale) {
     value: sub?.status === 'active' ? 'Active' : 'No plan',
     caption: sub?.planCode ?? 'Choose a plan to keep creating',
   };
+  if (locale === 'ja') {
+    const end = sub?.currentPeriodEnd && new Date(sub.currentPeriodEnd);
+    const date = end && Number.isFinite(end.getTime()) ? `（${sub?.cancelAtPeriodEnd ? '終了' : '更新'}日 ${end.toLocaleDateString(locale)}）` : '';
+    return {value: planStatusJa(sub?.status), caption: sub ? planNameJa(sub.planCode, account?.billingProvider) + date : 'クレジットパックも購入できます。'};
+  }
   const value = planStatusPt(sub?.status);
   if (!sub) return { value, caption: 'Você pode comprar créditos avulsos.' };
   const name = planNamePt(sub.planCode, account?.billingProvider);
@@ -139,6 +144,10 @@ type Action = 'logout' | 'delete';
 
 function actionError(error: unknown, action: Action, locale: Locale) {
   if (locale === 'en') return errorMessage(error);
+  if (locale === 'ja') {
+    if (error instanceof ApiError && error.code === 'active_subscription') return '自動更新を停止し、契約期間が終了してから申請してください。';
+    return action === 'delete' ? '削除を申請できませんでした。サポートにご連絡ください。' : 'ログアウトできませんでした。再度お試しください。';
+  }
   if (error instanceof ApiError) {
     if (error.code === 'active_subscription') return 'Cancele a renovação em Plano e créditos e aguarde o fim da assinatura antes de excluir a conta.';
     if (error.status === 401) return 'Sua sessão expirou. Entre novamente para continuar.';
@@ -192,8 +201,8 @@ export function SettingsPage({ locale = 'en' }: Localized) {
       <div className="panel">
         <h2>{text.deletion}</h2>
         <p>{text.deletionIntro}</p>
-        {locale === 'pt-BR' && <p>
-          <Link className="text-link" href={localizedPath('billing', locale)}>Gerenciar plano e créditos <ArrowUpRight size={14} /></Link>
+        {locale !== 'en' && <p>
+          <Link className="text-link" href={localizedPath('billing', locale)}>{locale === 'ja' ? 'プランとクレジットを管理' : 'Gerenciar plano e créditos'} <ArrowUpRight size={14} /></Link>
         </p>}
         <button className="button button-outline danger-button" disabled={Boolean(busy)} onClick={() => submit('delete')}>
           {busy === 'delete' ? <LoaderCircle size={15} className="spin" /> : <Trash2 size={15} />}{text.deleteAccount}

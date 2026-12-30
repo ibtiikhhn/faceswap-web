@@ -19,6 +19,11 @@ const messages = {
       canceled: 'This checkout was canceled. No credits were added.',
     },
   },
+  ja: {
+    checking: 'お支払いを確認中です。残高は自動更新されます。', refreshed: 'アカウントを更新しました。処理中の場合は後ほどご確認ください。',
+    delayed: '確認に時間がかかっています。再度支払わず、下のボタンで状況をご確認ください。', retry: '支払い状況を確認',
+    settled: {completed: '支払いが完了し、残高を更新しました。', refunded: '返金に伴い、該当クレジットを取り消しました。', partially_refunded: '一部返金に伴い残高を調整しました。', disputed: '支払いに異議が申し立てられたためクレジットは利用できません。サポートにお問い合わせください。', canceled: '決済はキャンセルされました。残高の追加はありません。'},
+  },
   'pt-BR': {
     checking: 'Aguardando a confirmação do pagamento. Seu saldo será atualizado automaticamente.',
     refreshed: 'Atualizamos sua conta. Se o pagamento ainda estiver em processamento, confira o saldo daqui a pouco.',

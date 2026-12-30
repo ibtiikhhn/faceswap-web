@@ -13,7 +13,7 @@ import styles from './site-shell.module.css';
 type LocaleProps = { locale?: Locale };
 
 export function Brand({ locale = 'en' }: LocaleProps) {
-  return <Link href={localizedPath('home', locale)} className="brand" aria-label={locale === 'en' ? 'SwapThisFace.com home' : 'SwapThisFace.com — Início'}><span className="brand-symbol"><Aperture size={23} strokeWidth={2.3} /></span><span>SwapThisFace<span className="brand-domain">.com</span></span></Link>;
+  return <Link href={localizedPath('home', locale)} className="brand" aria-label={locale === 'ja' ? 'SwapThisFace.com ホーム' : locale === 'en' ? 'SwapThisFace.com home' : 'SwapThisFace.com — Início'}><span className="brand-symbol"><Aperture size={23} strokeWidth={2.3} /></span><span>SwapThisFace<span className="brand-domain">.com</span></span></Link>;
 }
 
 function LanguageLink({ language, href }: { language: Locale; href: string }) {
@@ -43,9 +43,10 @@ export function Header({ locale = 'en' }: LocaleProps) {
   const pathname = usePathname();
   const state = useAccount();
   const view = accountPresentation(state.account, state.loading, state.error, locale);
+  const ja = locale === 'ja';
   const pt = locale === 'pt-BR';
   const login = localizedPath('login', locale);
-  const account = pt ? 'Minha conta' : 'My account';
+  const account = ja ? 'マイページ' : pt ? 'Minha conta' : 'My account';
   const dashboard = localizedPath('dashboard', locale);
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -59,29 +60,32 @@ export function Header({ locale = 'en' }: LocaleProps) {
     document.addEventListener('pointerdown', outside);
     return () => { document.removeEventListener('keydown', escape); document.removeEventListener('pointerdown', outside); };
   }, [open]);
-  const links = pt ? [
+  const links = ja ? [
+    { href: '/ja/face-swap', label: '顔交換' }, { href: '/ja/how-to-swap-faces', label: '使い方' },
+    { href: '/ja/pricing', label: '料金' },
+  ] : pt ? [
     { href: localizedPath('editor', locale), label: 'Editor' },
     { href: localizedPath('guide', locale), label: 'Guia' },
     { href: localizedPath('pricing', locale), label: 'Planos' },
   ] : [{ href: '/face-swap', label: 'Face swap' }, { href: '/pricing', label: 'Pricing' }, { href: '/blog', label: 'Journal' }];
   return <header className="site-header" ref={header}><div className="header-inner"><Brand locale={locale} />
-    <nav id="main-navigation" aria-label={pt ? 'Navegação principal' : 'Main navigation'} className={open ? 'main-nav is-open' : 'main-nav'} onClick={() => setOpen(false)}>
+    <nav id="main-navigation" aria-label={ja ? 'メインメニュー' : pt ? 'Navegação principal' : 'Main navigation'} className={open ? 'main-nav is-open' : 'main-nav'} onClick={() => setOpen(false)}>
       {links.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? 'page' : undefined}>{link.label}</Link>)}
       <LanguageLinks locale={locale} />
       <div className="mobile-account-links">
         {view.signedIn ? <>
-          <Link href={dashboard}>{account} <span>{view.credits} {pt ? (view.credits === 1 ? 'crédito' : 'créditos') : 'credits'}</span></Link>
-          <Link href={localizedPath('history', locale)}>{pt ? 'Minhas criações' : 'My creations'}</Link>
-          <Link href={localizedPath('billing', locale)}>{pt ? 'Plano e créditos' : 'Plan & credits'}</Link>
-          <Link href={localizedPath('settings', locale)}>{pt ? 'Configurações e sair' : 'Settings & sign out'}</Link>
-        </> : <Link href={login}>{pt ? 'Entrar com o Google' : 'Sign in with Google'}</Link>}
+          <Link href={dashboard}>{account} <span>{view.credits} {ja ? 'クレジット' : pt ? (view.credits === 1 ? 'crédito' : 'créditos') : 'credits'}</span></Link>
+          <Link href={localizedPath('history', locale)}>{ja ? '作成履歴' : pt ? 'Minhas criações' : 'My creations'}</Link>
+          <Link href={localizedPath('billing', locale)}>{ja ? 'プランとクレジット' : pt ? 'Plano e créditos' : 'Plan & credits'}</Link>
+          <Link href={localizedPath('settings', locale)}>{ja ? '設定・ログアウト' : pt ? 'Configurações e sair' : 'Settings & sign out'}</Link>
+        </> : <Link href={login}>{ja ? 'Googleでログイン' : pt ? 'Entrar com o Google' : 'Sign in with Google'}</Link>}
         <Link href={view.href} className="button button-dark">{view.label}<ArrowUpRight size={16}/></Link>
       </div>
     </nav>
     <div className="header-actions">
-      <Link href={view.signedIn ? dashboard : login} className="sign-in-link">{view.signedIn ? account : pt ? 'Entrar' : 'Sign in'}</Link>
+      <Link href={view.signedIn ? dashboard : login} className="sign-in-link">{view.signedIn ? account : ja ? 'ログイン' : pt ? 'Entrar' : 'Sign in'}</Link>
       <Link href={view.href} className="button button-dark button-small header-cta">{view.label}<ArrowUpRight size={15}/></Link>
-      <button ref={toggle} className="mobile-menu icon-button" onClick={() => setOpen(!open)} aria-label={pt ? (open ? 'Fechar menu' : 'Abrir menu') : (open ? 'Close menu' : 'Open menu')} aria-expanded={open} aria-controls="main-navigation">{open ? <X size={22}/> : <Menu size={22}/>}</button>
+      <button ref={toggle} className="mobile-menu icon-button" onClick={() => setOpen(!open)} aria-label={ja ? (open ? '閉じる' : 'メニュー') : pt ? (open ? 'Fechar menu' : 'Abrir menu') : (open ? 'Close menu' : 'Open menu')} aria-expanded={open} aria-controls="main-navigation">{open ? <X size={22}/> : <Menu size={22}/>}</button>
     </div>
   </div></header>;
 }
@@ -93,12 +97,26 @@ export function StudioInvitation() {
 }
 
 export function Footer({ locale = 'en' }: LocaleProps) {
+  const ja = locale === 'ja';
   const pt = locale === 'pt-BR';
   return <footer className="site-footer"><div className="footer-top">
-    <div><Brand locale={locale}/><p>{pt ? 'Troca de rosto em fotos com IA.' : 'A new perspective, one photo at a time.'}</p>
+    <div><Brand locale={locale}/><p>{ja ? '写真の顔をAIで入れ替え。' : pt ? 'Troca de rosto em fotos com IA.' : 'A new perspective, one photo at a time.'}</p>
       <LanguageLinks locale={locale} footer />
     </div>
-    {pt ? <div className={`footer-groups ${styles.groups}`}>
+    {ja ? <div className={`footer-groups ${styles.groups}`}>
+      <nav aria-label="顔交換"><strong>顔交換</strong>
+        <Link href="/ja">AI顔入れ替え</Link><Link href="/ja/face-swap">写真を編集</Link>
+      </nav>
+      <nav aria-label="ガイド"><strong>ガイド</strong>
+        <Link href="/ja/how-to-swap-faces">写真の顔を入れ替える方法</Link><Link href="/ja/best-face-swap-apps">顔交換アプリ比較</Link>
+      </nav>
+      <nav aria-label="アカウント"><strong>アカウント</strong>
+        <Link href="/ja/dashboard">マイページ</Link><Link href="/ja/dashboard/history">作成履歴</Link><Link href="/ja/pricing">料金・クレジット</Link>
+      </nav>
+      <nav aria-label="ポリシー"><strong>ポリシー（英語）</strong>
+        <Link href="/privacy" hrefLang="en">プライバシー</Link><Link href="/terms" hrefLang="en">利用規約</Link><Link href="/refunds" hrefLang="en">返金ポリシー</Link>
+      </nav>
+    </div> : pt ? <div className={`footer-groups ${styles.groups}`}>
       <nav aria-label="Editor e guia"><strong>Editor e guia</strong>
         <Link href={localizedPath('home', locale)}>Face swap online</Link>
         <Link href={localizedPath('editor', locale)}>Trocar rosto em foto</Link>
@@ -140,7 +158,7 @@ export function Footer({ locale = 'en' }: LocaleProps) {
     </nav>
   </div>}</div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} SwapThisFace.com</span>
-      <a href="mailto:jasperburges0@gmail.com">{pt ? 'Falar com o suporte' : 'Contact support'} <ArrowUpRight size={13}/></a>
+      <a href="mailto:jasperburges0@gmail.com">{ja ? 'お問い合わせ' : pt ? 'Falar com o suporte' : 'Contact support'} <ArrowUpRight size={13}/></a>
     </div>
   </footer>;
 }

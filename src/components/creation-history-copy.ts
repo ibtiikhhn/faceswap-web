@@ -2,6 +2,15 @@ import type { Locale } from '@/lib/localization';
 import { ApiError, errorMessage } from './api-client';
 import { swapErrorDetails } from './swap-error';
 
+const jaStatuses = new Map([
+  ['queued','順番待ち'], ['validating','写真を確認中'], ['processing','処理中'], ['saving','保存中'], ['succeeded','完了'],
+  ['retry_wait','再試行待ち'], ['reconciling','結果を確認中'], ['failed','失敗'], ['canceled','キャンセル済み'],
+]);
+const jaTools = new Map([
+  ['face-enhancer','顔の補正'], ['gender-swap','性別フィルター'], ['age-progression','年齢加工'], ['hairstyle-changer','髪型変更'],
+  ['beard-filter','ひげフィルター'], ['headshot-generator','プロフィール写真'], ['image-filters','写真フィルター'], ['hair-color-changer','髪色変更'],
+]);
+
 const ptStatuses = new Map([
   ['queued', 'Na fila'],
   ['validating', 'Verificando fotos'],
@@ -29,6 +38,11 @@ type JobState = { status: string; errorCode?: string | null; errorMessage?: stri
 
 export function creationNotice(job: JobState, locale: Locale) {
   if (locale === 'en') return job.errorMessage;
+  if (locale === 'ja') {
+    if (job.status === 'retry_wait') return '自動で再試行します。しばらくしてから更新してください。';
+    if (job.status === 'reconciling') return '処理結果を確認中です。再送せずお待ちください。';
+    if (job.status === 'canceled') return '処理がキャンセルされました。';
+  }
   if (job.status === 'retry_wait') {
     return 'O processamento foi interrompido. Vamos tentar de novo automaticamente. Atualize a lista em alguns instantes.';
   }
@@ -97,6 +111,18 @@ const en = {
 
 export const historyCopy: Record<Locale, typeof en> = {
   en,
+  ja: {
+    eyebrow: 'マイページ', title: '作成履歴', description: '写真を開くと、加工前と加工後の画像を比較できます。',
+    sort: '並べ替え', newest: '新しい順', oldest: '古い順', pageSize: '表示件数', count: n => `${n}件`, refresh: '更新', create: '顔を入れ替える',
+    retry: '再試行', loading: '作成履歴を読み込んでいます…', loadError: () => '履歴を読み込めませんでした。再度ログインしてお試しください。',
+    dateUnavailable: '日付不明', open: date => `${date}の写真を開く`, saved: '保存済みの写真', view: '写真を見る',
+    status: status => jaStatuses.get(status) ?? '状態を確認中', tool: tool => jaTools.get(tool) ?? '顔交換',
+    preview: 'プレビュー', toolPhotos: '元の写真・結果', swapPhotos: '顔写真・元の写真・結果', downloadResult: '結果をダウンロード',
+    noResults: 'このページには写真がありません。', previousHint: '前のページに戻ってください。', empty: 'まだ写真はありません。', emptyHint: '処理中の写真や完成した写真がここに表示されます。',
+    pages: '作成履歴のページ', previous: '前へ', page: 'ページ', next: '次へ', dialogTitle: '作成した写真', closeLabel: '写真を閉じる', close: '閉じる', choose: '表示する写真',
+    labels: {source: '顔写真', target: '元の写真', result: '交換後'}, original: '元の写真', imageError: '画像を読み込めません', missing: '画像がありません', fullSize: '原寸で表示',
+    download: 'ダウンロード', confirm: 'この結果を完全に削除しますか？送信した元の写真は残ります。', remove: '結果を削除', deleting: '削除中…', deleteError: () => '削除できませんでした。履歴を更新してください。',
+  },
   'pt-BR': {
     eyebrow: 'HISTÓRICO DE FOTOS',
     title: 'Minhas criações',

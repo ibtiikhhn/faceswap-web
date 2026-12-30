@@ -10,6 +10,11 @@ const examplesByLocale = {
   { id: 'paris', label: 'A day in Paris', scene: 'A portrait beside the Eiffel Tower', note: 'Your face. A different story.' },
   { id: 'city', label: 'City afternoons', scene: 'An outdoor café beneath a historic tower', note: 'Make the moment your own.' },
   ],
+  ja: [
+    { id: 'paris', label: 'パリ', scene: 'エッフェル塔の前で撮った人物写真', note: '顔の向きに注目' },
+    { id: 'city', label: 'カフェ', scene: 'カフェのテラスでの一枚', note: '笑顔を見比べる' },
+    { id: 'mirror', label: '鏡越し', scene: '窓辺の鏡に映った自撮り', note: '目元の違いに注目' },
+  ],
   'pt-BR': [
     { id: 'mirror', label: 'No espelho', scene: 'Selfie no espelho perto de uma janela', note: 'Compare o olhar.' },
     { id: 'paris', label: 'Em Paris', scene: 'Retrato em frente à Torre Eiffel', note: 'Observe o perfil.' },
@@ -18,6 +23,7 @@ const examplesByLocale = {
 } satisfies Record<Locale, { id: string; label: string; scene: string; note: string }[]>;
 
 export function FaceSwapShowcase({ locale = 'en' }: { locale?: Locale }) {
+  const ja = locale === 'ja';
   const pt = locale === 'pt-BR';
   const examples = examplesByLocale[locale];
   const [selected, setSelected] = useState(pt ? 1 : 0);
@@ -61,28 +67,28 @@ export function FaceSwapShowcase({ locale = 'en' }: { locale?: Locale }) {
   function choose(index: number) { setSelected(index); phase.current = 0; setPlaying(false); setPosition(50); }
   function imageLoaded(key: string) { setLoaded(current => current.includes(key) ? current : [...current, key]); }
 
-  return <div className="swap-showcase" ref={root} role="group" aria-label={pt ? 'Exemplos de troca de rosto com IA' : 'AI photo face swap examples'}>
+  return <div className="swap-showcase" ref={root} role="group" aria-label={ja ? 'AI顔交換の作例' : pt ? 'Exemplos de troca de rosto com IA' : 'AI photo face swap examples'}>
     <div className="showcase-stage">
-      <div className="showcase-source"><div className="showcase-source-photo"><img src={example.id === 'mirror' ? '/images/examples/mirror-source.webp' : '/images/examples/source.webp'} width="320" height="400" alt={pt ? 'Selfie usada como referência para o rosto' : 'Source selfie used for this face swap example'} /></div><div className="showcase-source-caption"><span>{pt ? 'Sua selfie' : 'Your selfie'}</span></div></div>
+      <div className="showcase-source"><div className="showcase-source-photo"><img src={example.id === 'mirror' ? '/images/examples/mirror-source.webp' : '/images/examples/source.webp'} width="320" height="400" alt={ja ? '顔の参照に使った自撮り' : pt ? 'Selfie usada como referência para o rosto' : 'Source selfie used for this face swap example'} /></div><div className="showcase-source-caption"><span>{ja ? '顔写真' : pt ? 'Sua selfie' : 'Your selfie'}</span></div></div>
       <div className="showcase-comparison">
         <div className="showcase-photo-stack">
-          <img key={`${example.id}-target`} className="showcase-photo" src={`/images/examples/${example.id}-target.webp`} width="900" height="1125" alt={pt ? example.scene : `Target photo: ${example.scene}`} style={{objectPosition: example.id === 'mirror' ? '50% 85%' : undefined}} fetchPriority={selected === 0 ? 'high' : 'auto'} onLoad={() => imageLoaded(`${example.id}-target`)} />
-          <img key={`${example.id}-result`} className="showcase-photo showcase-result" src={`/images/examples/${example.id}-result.webp`} width="900" height="1125" alt={pt ? `${example.scene} após a troca de rosto` : `AI face swap result: the source person's face in ${example.scene.toLowerCase()}`} style={{objectPosition: example.id === 'mirror' ? '50% 85%' : undefined, clipPath: `inset(0 ${100 - position}% 0 0)`}} onLoad={() => imageLoaded(`${example.id}-result`)} />
-          <div className="showcase-photo-labels" aria-hidden="true"><span style={{opacity: position > 20 ? 1 : 0}}>{pt ? 'RESULTADO' : 'YOUR RESULT'}</span><span style={{opacity: position < 80 ? 1 : 0}}>ORIGINAL</span></div>
+          <img key={`${example.id}-target`} className="showcase-photo" src={`/images/examples/${example.id}-target.webp`} width="900" height="1125" alt={ja || pt ? example.scene : `Target photo: ${example.scene}`} style={{objectPosition: example.id === 'mirror' ? '50% 85%' : undefined}} fetchPriority={selected === 0 ? 'high' : 'auto'} onLoad={() => imageLoaded(`${example.id}-target`)} />
+          <img key={`${example.id}-result`} className="showcase-photo showcase-result" src={`/images/examples/${example.id}-result.webp`} width="900" height="1125" alt={ja ? `${example.scene}（顔交換後）` : pt ? `${example.scene} após a troca de rosto` : `AI face swap result: the source person's face in ${example.scene.toLowerCase()}`} style={{objectPosition: example.id === 'mirror' ? '50% 85%' : undefined, clipPath: `inset(0 ${100 - position}% 0 0)`}} onLoad={() => imageLoaded(`${example.id}-result`)} />
+          <div className="showcase-photo-labels" aria-hidden="true"><span style={{opacity: position > 20 ? 1 : 0}}>{ja ? '交換後' : pt ? 'RESULTADO' : 'YOUR RESULT'}</span><span style={{opacity: position < 80 ? 1 : 0}}>{ja ? '元の写真' : 'ORIGINAL'}</span></div>
           <div className="showcase-divider" style={{left: `${position}%`, opacity: position > 1 && position < 99 ? 1 : 0}} aria-hidden="true"><span>‹ ›</span></div>
-          <input className="showcase-scrubber" type="range" min="0" max="100" value={Math.round(position)} aria-label={pt ? 'Comparar a foto original com a montagem' : 'Compare target photo and face swap result'} aria-valuetext={pt ? `${Math.round(position)}% do resultado visível` : `${Math.round(position)} percent result revealed`} onPointerDown={() => setPlaying(false)} onKeyDown={() => setPlaying(false)} onChange={event => { setPlaying(false); setPosition(Number(event.target.value)); }} />
+          <input className="showcase-scrubber" type="range" min="0" max="100" value={Math.round(position)} aria-label={ja ? '元の写真と比較する' : pt ? 'Comparar a foto original com a montagem' : 'Compare target photo and face swap result'} aria-valuetext={ja ? `交換後の画像を${Math.round(position)}%表示` : pt ? `${Math.round(position)}% do resultado visível` : `${Math.round(position)} percent result revealed`} onPointerDown={() => setPlaying(false)} onKeyDown={() => setPlaying(false)} onChange={event => { setPlaying(false); setPosition(Number(event.target.value)); }} />
         </div>
         <div className="showcase-result-caption"><div><Sparkles size={16}/><span>{example.note}</span></div><span className="showcase-scene-name">{example.label}</span></div>
       </div>
     </div>
     <div className="showcase-controls">
-      <p>{pt ? 'Arraste para comparar' : 'Slide to see the difference'}</p>
+      <p>{ja ? 'スライドして比較' : pt ? 'Arraste para comparar' : 'Slide to see the difference'}</p>
       <button type="button" onClick={() => { phase.current = 0; setPlaying(value => !value); }}
-        aria-label={pt ? (playing ? 'Pausar comparação' : 'Reproduzir comparação') : (playing ? 'Pause face swap animation' : 'Play face swap animation')}>
-        <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>{pt ? (playing ? 'Pausar' : 'Reproduzir') : (playing ? 'Pause' : 'Play')}
+        aria-label={ja ? (playing ? '比較を停止' : '比較を再生') : pt ? (playing ? 'Pausar comparação' : 'Reproduzir comparação') : (playing ? 'Pause face swap animation' : 'Play face swap animation')}>
+        <span aria-hidden="true">{playing ? 'Ⅱ' : '▷'}</span>{ja ? (playing ? '停止' : '再生') : pt ? (playing ? 'Pausar' : 'Reproduzir') : (playing ? 'Pause' : 'Play')}
       </button>
     </div>
-    <div className="showcase-scenes" role="group" aria-label={pt ? 'Escolha uma foto de exemplo' : 'Choose an example scene'}>{examples.map((item, index) => <button type="button" key={item.id} className={index === selected ? 'is-selected' : ''} aria-label={item.label} aria-pressed={index === selected} onClick={() => choose(index)}><img src={`/images/examples/${item.id}-thumb.webp`} width="40" height="44" alt="" loading="lazy" /><span>{item.label}</span></button>)}</div>
-    <p className="showcase-disclosure">{pt ? 'O resultado varia conforme as fotos escolhidas.' : 'Example face swaps · Results vary with your photos.'}</p>
+    <div className="showcase-scenes" role="group" aria-label={ja ? '作例を選択' : pt ? 'Escolha uma foto de exemplo' : 'Choose an example scene'}>{examples.map((item, index) => <button type="button" key={item.id} className={index === selected ? 'is-selected' : ''} aria-label={item.label} aria-pressed={index === selected} onClick={() => choose(index)}><img src={`/images/examples/${item.id}-thumb.webp`} width="40" height="44" alt="" loading="lazy" /><span>{item.label}</span></button>)}</div>
+    <p className="showcase-disclosure">{ja ? '仕上がりは使用する写真によって異なります。' : pt ? 'O resultado varia conforme as fotos escolhidas.' : 'Example face swaps · Results vary with your photos.'}</p>
   </div>;
 }

@@ -80,6 +80,25 @@ export type StudioCopy = typeof en;
 
 export const studioCopy = {
   en,
+  ja: {
+    title: '写真の顔を入れ替える', tag: '写真', private: '非公開',
+    closed: { tag: '準備中', title: '現在、顔交換を休止しています。', message: '写真の送信、編集、プランの購入は現在ご利用いただけません。', contact: 'ガイドをご覧いただくか、こちらまでご連絡ください。', guide: '使い方を見る' },
+    loadingTemplate: '写真を読み込んでいます…', templateError: '写真を読み込めませんでした。別の写真を選ぶか、再度お試しください。',
+    source: { title: '使いたい顔の写真', label: '顔写真を選ぶ', description: '明るく鮮明な顔写真', help: 'サングラスを外し、顔が1人分だけ写った写真を選択', alt: '選んだ顔写真' },
+    target: { title: '顔を入れ替えたい写真', label: '元の写真を選ぶ', description: '服や背景を残したい写真', help: '顔がはっきり見える1人の写真を選択', alt: '選んだ元の写真' },
+    replace: '写真を変更', replaceLabel: ({title}, file) => `${title}を変更（${file}）`,
+    drag: 'またはここにドロップ', browse: '写真を選ぶ', invalidType: 'JPG、PNG、WebPの写真を選んでください。', tooLarge: '10MB以下の写真を選んでください。',
+    formats: 'JPG・PNG・WebP（1枚10MBまで）', resultTitle: '仕上がり', empty: '顔交換後の写真', emptyHint: '編集が終わるとここに表示されます。', busyHint: 'このままお待ちください。',
+    phases: { preparing: '準備中…', checking: '処理状況を確認中…', uploading: '写真を送信中…', creating: '顔交換を開始中…', queued: '順番待ちです…', working: '写真を編集中…' },
+    consent: '私は18歳以上で、両方の写真の使用許可を得ています。顔交換のために当サービスのゲートウェイとPiAPIで写真を処理することに同意します。',
+    photoDetails: '写真の処理について', swap: '顔を入れ替える', retry: 'もう一度試す', plan: 'プランとクレジット', manage: 'プランとクレジットを管理',
+    google: 'Googleで続ける', signIn: 'ログインして続ける', previewNotice: '開発用プレビューです。外部の顔交換処理は無効です。テストでは元の写真を表示します。',
+    errorCode: 'エラーコード', taskId: 'お問い合わせ用タスクID', history: '作成履歴を確認', checkStatus: '処理状況を確認',
+    permissions: '写っている方の許可を含め、使用許可がある写真のみ送信してください。顔交換を行うと、以下に同意したことになります。',
+    terms: '利用規約（英語）', privacyLead: '写真の取り扱いについては、こちらをご覧ください。', privacy: 'プライバシーポリシー（英語）',
+    retention: '写真は非公開で、削除するまで保存されます。', originalAlt: '交換前の写真', previewAlt: '開発用プレビュー', resultAlt: '顔交換後の写真',
+    original: '交換前', preview: 'プレビュー', result: '交換後', resultBadge: '完成', compare: '顔交換の前後を比較', download: 'ダウンロード', restart: '最初からやり直す',
+  },
   'pt-BR': {
     title: 'Troca de rosto',
     tag: 'FOTO',

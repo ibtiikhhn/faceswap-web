@@ -48,6 +48,21 @@ const en = {
 
 export const dashboardCopy = {
   en,
+  ja: {
+    workspace: 'マイページ', navigation: 'アカウントメニュー', dashboard: '概要', history: '作成履歴', billing: 'プランとクレジット', settings: '設定',
+    loading: '読み込み中…', loadError: 'マイページを開けませんでした。', loadAdvice: () => '通信状況を確認し、再度お試しください。',
+    back: '編集画面に戻る', guestHeading: '作成した写真を確認', guestIntro: 'Googleでログインすると、作成履歴の確認やプランの管理ができます。', login: 'Googleでログイン',
+    overview: 'マイページ', greeting: (name?: string) => name ? `${name}さん、こんにちは` : 'アカウントの概要',
+    intro: '作成した写真、クレジット残高、ご契約状況を確認できます。', credits: '利用可能なクレジット', creditsHint: '次の顔交換に使えます', subscription: '契約中のプラン',
+    privacy: '写真の公開範囲', private: '非公開', privateHint: '公開ギャラリーには掲載されません',
+    createHeading: '新しい写真で顔交換', createIntro: '顔写真と、編集したい写真を選びましょう。', create: '顔を入れ替える',
+    resultsHeading: 'お気に入りの一枚を保存', resultsIntro: '作成した写真は削除するまで履歴に残ります。いつでもダウンロードできます。', results: '作成履歴を見る',
+    settingsLabel: '設定', settingsHeading: 'アカウント設定', settingsIntro: '個人情報と写真の管理', account: 'アカウント', name: '名前', email: 'メールアドレス', method: 'ログイン方法', logout: 'ログアウト',
+    photos: '写真の管理', photosIntro: '送信した写真と編集結果は、期限を設けず非公開で保存されます。結果は作成履歴から削除できます。元の画像や顔写真の削除はサポートにご依頼ください。',
+    manage: '保存した写真を管理', deletion: 'アカウントの削除',
+    deletionIntro: 'プランの自動更新を停止し、契約期間の終了をお待ちください。削除を申請するとアカウントは利用できなくなり、写真の削除が予約されます。その他の登録情報と支払い記録には別途確認が必要です。',
+    deleteAccount: 'アカウントの削除を申請', confirmDeletion: '削除を申請しますか？保存した写真は削除され、アカウントが使えなくなります。契約期間の終了後に申請してください。その他の記録はサポートが確認します。',
+  },
   'pt-BR': {
     workspace: 'MINHA CONTA',
     navigation: 'Navegação da conta',

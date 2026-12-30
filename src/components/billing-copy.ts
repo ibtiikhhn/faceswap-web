@@ -121,4 +121,32 @@ const pt: typeof en = {
   cancelError: () => 'Não foi possível confirmar o cancelamento da renovação. Confira o status da assinatura ou fale com o suporte.',
 };
 
-export const billingCopy: Record<Locale, typeof en> = { en, 'pt-BR': pt };
+export function planNameJa(code: PlanCode, provider?: Provider) {
+  if (code === 'weekly') return '週額プラン';
+  if (code === 'monthly') return provider === 'whop' ? '30日プラン' : '月額プラン';
+  return code === 'yearly' ? '年額プラン' : '定期プラン';
+}
+
+export function planStatusJa(status?: string | null) {
+  const labels: Record<string,string> = { active: '契約中', trialing: '体験中', past_due: '支払い遅延', paused: '一時停止中', canceled: '解約済み' };
+  return labels[status ?? ''] ?? '未契約';
+}
+
+const ja: typeof en = {
+  title: 'プランとクレジット', loading: '契約情報を読み込み中…', accountError: () => '契約情報を確認できません。', retry: '再試行',
+  signInHint: 'ログインするとプランの管理や残高の確認ができます。', signIn: 'ログイン', headline: 'クレジット残高', intro: '契約内容の確認やクレジットの追加ができます。',
+  ready: '現在の残高', available: () => 'クレジット利用可能', reserved: count => `処理中の写真に${count}クレジットを確保しています。`, cost: '顔交換が成功するごとに1クレジットを消費します。',
+  create: '顔を入れ替える', planTag: '契約内容', noPlanTag: '料金プラン', noPlan: '契約中のプランはありません', planName: planNameJa, status: planStatusJa,
+  canceled: '自動更新停止済み', until: '利用期限', ends: '現在の契約期間の終了日',
+  allowance: (code, provider) => `${code === 'monthly' ? (provider === 'whop' ? '30日ごとに500' : '毎月500') : '毎週100'}クレジット。各契約期間の終了時に未使用分は失効します。`,
+  opening: '読み込み中…', details: '支払い情報と請求書', cancel: '自動更新を停止',
+  switchPlan: 'プランを変更するには、自動更新を停止し、現在の期間終了後に新しいプランを選択してください。今すぐ追加する場合は下のパックをご利用ください。',
+  switchWeekly: '週額に切り替える場合は、自動更新を停止し、現在の期間終了後に週額プランを選択してください。',
+  compareHint: '定期プランまたは買い切りパックを選べます。', compare: 'プランを比較', history: '支払い履歴と決済情報',
+  question: '自動更新を停止しますか？', consequences: '期間終了まで利用できます。定期プランの残高は期間終了時に失効します。別途購入したパックは引き続き利用できます。',
+  canceling: '自動更新を停止中…', confirm: '停止を確定', keep: 'プランを継続',
+  notice: date => `自動更新を停止しました。${date ?? '契約期間終了'}までご利用いただけます。`,
+  portalError: () => '決済ページを開けません。しばらくしてからお試しください。', cancelError: () => '更新停止を確認できません。契約状況をご確認ください。',
+};
+
+export const billingCopy: Record<Locale, typeof en> = { en, ja, 'pt-BR': pt };

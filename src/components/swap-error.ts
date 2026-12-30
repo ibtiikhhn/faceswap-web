@@ -50,6 +50,24 @@ export function swapErrorDetails(error: unknown, locale: Locale = 'en') {
   code: apiError?.code, taskId: apiError?.taskId, kind,
   canRetry: kind === 'service' && apiError?.retryable === true,
  };
+ if (locale === 'ja') {
+  const other: Record<string,string> = {
+   trial_used: '初回無料の顔交換は利用済みです。ログインしてクレジットを購入してください。',
+   trial_daily_limit_reached: '本日の無料枠は終了しました。明日お試しください。',
+   provider_consent_required: '写真の処理への同意が必要です。', provider_rejected: '顔がはっきり写った写真を選んでください。',
+   credits_required: 'クレジットが不足しています。', payment_required: 'クレジットを購入してください。', subscription_required: 'プランの契約が必要です。',
+   session_required: 'ページを更新してください。', auth_required: 'ログインしてください。', unauthorized: 'ログインしてください。',
+   unsupported_image_type: 'JPG、PNG、WebPの静止画を選んでください。', image_too_large: '写真は10MB以下にしてください。',
+   rate_limited: 'しばらく待ってからお試しください。', asset_not_found: '写真を選び直してください。',
+  };
+  const message = {
+   'unknown-completion': '処理が完了したか確認できません。再送する前に履歴を確認するか、サポートにお問い合わせください。',
+   retired: 'この機能の提供は終了しました。', 'invalid-image': '顔を検出できません。顔がはっきり写った写真を選んでください。',
+   service: code === 'swaps_disabled' ? '現在、顔交換を休止しています。' : '現在、写真を処理できません。',
+   other: other[code ?? ''] ?? '処理できませんでした。問題が続く場合はサポートにお問い合わせください。',
+  }[kind];
+  return {...details, message, guidance: details.canRetry ? 'もう一度お試しください。' : ''};
+ }
  if (locale === 'pt-BR') {
   const messages = {
    'invalid-image': 'Não foi possível identificar o rosto na foto ou ler o arquivo.',

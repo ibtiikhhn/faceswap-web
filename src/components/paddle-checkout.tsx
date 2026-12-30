@@ -23,6 +23,12 @@ const messages = {
     pricing: 'Back to pricing',
     login: 'Sign in to continue',
   },
+  ja: {
+    opening: '決済画面を開いています…', choose: '購入内容を選択', offer: 'プランまたはクレジットパックをお選びください。', confirmed: '支払いが完了しました。クレジットを利用できます。',
+    unavailable: 'この決済は利用できません。サポートにお問い合わせください。', failed: '決済画面を読み込めません。ページを更新してください。',
+    sandbox: 'テスト決済専用です。', complete: '決済画面でお支払いを完了してください。', title: 'お支払い', hint: '確認後にクレジットが反映されます。数分かかる場合があります。',
+    balance: '残高を見る', pricing: '料金ページに戻る', login: 'ログインして続ける',
+  },
   'pt-BR': {
     opening: 'Abrindo a página de pagamento…',
     choose: 'Escolha um plano ou pacote de créditos',

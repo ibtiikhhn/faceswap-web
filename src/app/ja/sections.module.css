@@ -1,0 +1,37 @@
+.learn { max-width: 960px; padding-block: clamp(36px, 5vw, 60px) 80px; }
+.learn section, .intro { max-width: 760px; margin: 0 auto 48px; }
+.learn h1 { text-wrap: balance; margin-block: 14px 20px; font-size: clamp(30px,4.3vw,46px); }
+.learn h2 { margin-bottom: 18px; font-size: clamp(23px,3vw,31px); }
+.learn h3 { text-wrap: balance; font-size: clamp(19px,2vw,22px); margin: 24px 0 10px; }
+.learn p, .learn li { font-size: 16px; color: #475143; line-height: 1.9; }
+.learn p + p, .learn li + li { margin-top: 14px; }
+.learn ol { padding-inline-start: 1.6em; }
+.learn li::marker { font-weight: bold; color: #526d19; }
+.learn p a, .learn li a, .learn h3 a { text-decoration: underline; text-decoration-color: var(--lime-dark); text-underline-offset: 4px; }
+.learn details { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.learn summary { cursor: pointer; line-height: 1.6; font-weight: bold; }
+.learn details p { margin: 12px 0 0; }
+.photos, .related { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 22px auto; }
+.photos figure { margin: 0; }
+.photos img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: center 30%; border-radius: 15px; }
+.photos figcaption { margin-top: 8px; font-size: 14px; font-weight: bold; }
+.related a, .note { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 20px; background: var(--canvas); border-radius: 14px; font-weight: 600; }
+.related svg { flex: none; }
+.related a:hover { background: var(--lime); }
+.note { margin-top: 20px; border-left: 4px solid var(--lime-dark); }
+.hero h1 { font-size: clamp(38px, 4.8vw, 66px); margin: 20px 0; font-weight: 700; }
+.hero h1 span { display: block; font-size: .55em; margin-top: .45em; }
+@media(max-width: 760px) {
+  .related { grid-template-columns: 1fr; }
+  .photos { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .photos figure:first-child { grid-column: 1/-1; display:flex; gap: 12px; align-items:center; }
+  .photos figure:first-child img { width: 80px; aspect-ratio:1; border-radius: 50%; }
+}
+
+.compare { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: clamp(13px, 2vw, 16px); line-height: 1.65; text-align: left; }
+.compare caption { margin: 24px 0 10px; font-weight: 600; text-align: left; }
+.compare th, .compare td { padding: clamp(6px, 1.4vw, 14px); border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare th { text-align: left; }
+.compare thead { background: var(--canvas); }
+.compare th:first-child { width: 35%; }
+.compare th:nth-child(2) { width: 28%; }

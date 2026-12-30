@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { locales, localizedPath, localizedRoute, translatedPages, type Locale, type LocalizedPage } from './localization';
+import { pageLocales, localizedPath, localizedRoute, translatedPages, type Locale, type LocalizedPage } from './localization';
 
 export const siteName = 'SwapThisFace';
 export function siteOrigin() {
@@ -16,6 +16,11 @@ export function httpUrl(value: string | null | undefined) {
 }
 
 export function socialPreview(locale: Locale = 'en', page?: LocalizedPage) {
+  if (locale === 'ja') {
+    return page === 'editor' || page === 'apps'
+      ? { url: absoluteUrl('/images/examples/city-result.webp'), width: 900, height: 1200, alt: 'カフェの写真で顔を入れ替えた例' }
+      : { url: absoluteUrl('/images/examples/paris-result.webp'), width: 736, height: 1075, alt: 'パリの写真と自撮りを使った顔交換の例' };
+  }
   if (locale === 'pt-BR') {
     if (page === 'professional' || page === 'prompts') {
       return { url: absoluteUrl('/images/templates/studio-headshot.webp'), width: 720, height: 900, alt: 'Modelo de foto profissional de estúdio com blazer preto' };
@@ -35,7 +40,7 @@ export function pageMetadata(title: string, description: string, path: string, c
   // Skip CMS articles that declare a different canonical.
   const route = url === absoluteUrl(path) ? localizedRoute(path) : undefined;
   const languages = route && translatedPages.some(page => page === route.page) ? {
-    ...Object.fromEntries(locales.map(locale => [locale, absoluteUrl(localizedPath(route.page, locale))])),
+    ...Object.fromEntries(pageLocales(route.page).map(locale => [locale, absoluteUrl(localizedPath(route.page, locale))])),
     'x-default': absoluteUrl(localizedPath(route.page, 'en')),
   } : undefined;
   const preview = socialPreview(route?.locale, route?.page);
@@ -45,7 +50,7 @@ export function pageMetadata(title: string, description: string, path: string, c
     openGraph: {
       type: route && ['guide', 'apps', 'prompts'].includes(route.page) ? 'article' : 'website',
       siteName, title, description, url, images: [preview],
-      ...(route && route.locale !== 'en' && { locale: route.locale.replace('-', '_') }),
+      ...(route && route.locale !== 'en' && { locale: route.locale === 'ja' ? 'ja_JP' : route.locale.replace('-', '_') }),
     },
     twitter: { card: 'summary_large_image', title, description, images: [preview] },
   };

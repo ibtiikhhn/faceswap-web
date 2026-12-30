@@ -14,6 +14,12 @@ const messages = {
     legal: <>By continuing, you agree to our <Link href="/terms">Terms</Link><br/>and acknowledge our <Link href="/privacy">Privacy Policy</Link>.</>,
     back: 'Back to the studio',
   },
+  ja: {
+    title: 'SwapThisFaceにログイン', description: <>作成した写真やクレジットを管理できます。</>,
+    button: 'Googleで続ける', error: 'Googleでログインできませんでした。もう一度お試しください。',
+    legal: <>続行すると<Link href="/terms" hrefLang="en">利用規約</Link>に同意し、<Link href="/privacy" hrefLang="en">プライバシーポリシー</Link>を確認したことになります（いずれも英語）。</>,
+    back: '編集画面に戻る',
+  },
   'pt-BR': {
     title: 'Entre no SwapThisFace',
     description: 'Use sua conta do Google para salvar os resultados, comprar créditos e acompanhar suas trocas de rosto.',
@@ -31,7 +37,7 @@ export function LoginForm({ locale = 'en' }: { locale?: Locale }) {
   const editor = localizedPath('editor', locale);
 
   useEffect(() => {
-    if (locale === 'pt-BR' && new URLSearchParams(window.location.search).has('error')) {
+    if (locale !== 'en' && new URLSearchParams(window.location.search).has('error')) {
       setError(copy.error);
     }
   }, [copy, locale]);

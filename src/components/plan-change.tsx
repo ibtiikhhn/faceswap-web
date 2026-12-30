@@ -23,6 +23,12 @@ const messages = {
     previewError: errorMessage,
     confirmError: errorMessage,
   },
+  ja: {
+    wait: 'お待ちください…', upgrade: '月額プランに変更', review: '月額プランへの変更内容', dueNow: '今回のお支払い見込み額', recurring: '次回以降の月額', next: '次の更新日', after: '確定後に表示',
+    details: 'Paddleが日割り計算します。支払い確認後、週額プランの未使用分は月額プランのクレジットに置き換わります。端数期間は比例配分されます。購入済みの追加クレジットは変わりません。',
+    updating: '更新中…', pay: '確定して支払う', cancel: '週額プランを継続', submitted: '変更を受け付けました。支払い確認後に反映されます。',
+    previewError: () => '見積もりを表示できません。', confirmError: () => '変更を確認できません。再度お支払いの前に契約状況をご確認ください。',
+  },
   'pt-BR': {
     wait: 'Aguarde…',
     upgrade: 'Mudar para o plano mensal',

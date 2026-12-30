@@ -26,6 +26,13 @@ const english = {
 
 const copy = {
   en: english,
+  ja: {
+    explore: '編集画面を見る', closed: '現在、顔交換と購入を一時停止しています。',
+    create: '顔を入れ替える', balance: (credits: number) => `残り${credits}クレジット。プランはマイページで管理できます。`,
+    open: '編集画面へ', start: '写真を2枚選んでください。', continue: '続ける',
+    consumed: '無料体験は終了しました。ログインしてプランをお選びください。',
+    reserved: '無料の顔交換を処理中です。', try: '無料で試す', free: '初回1回無料・登録不要',
+  },
   'pt-BR': {
     explore: 'Ver editor',
     closed: 'Em breve você poderá trocar rostos. As compras ainda estão indisponíveis.',
