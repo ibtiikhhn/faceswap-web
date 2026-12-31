@@ -31,7 +31,7 @@ describe('locale and canonical links', () => {
   it.each(translatedPages)('pairs the %s in both directions with a self-canonical and English fallback', page => {
     const en = localizedPath(page, 'en');
     const pt = localizedPath(page, 'pt-BR');
-    const ja = ['home', 'editor', 'guide', 'apps'].includes(page) ? localizedPath(page, 'ja') : undefined;
+    const ja = ['home', 'editor', 'guide', 'apps', 'pricing'].includes(page) ? localizedPath(page, 'ja') : undefined;
     for (const path of ja ? [en, pt, ja] : [en, pt]) {
       expect(localizedRoute(path)).toEqual({ page, locale: path === en ? 'en' : path === ja ? 'ja' : 'pt-BR' });
       const meta = pageMetadata('Title', 'Summary', path);
@@ -49,7 +49,7 @@ describe('locale and canonical links', () => {
   });
 
   it('omits unpaired, utility and noncanonical page alternates', () => {
-    for (const path of [localizedPath('prompts', 'pt-BR'), '/blog/unrelated', '/pt-br/entrar', '/pt-br/planos', '/pricing', '/pt-br/painel', '/pt-br/painel/creditos', '/pt-br/pagamento']) {
+    for (const path of [localizedPath('prompts', 'pt-BR'), '/blog/unrelated', '/pt-br/entrar', '/pt-br/painel', '/pt-br/painel/creditos', '/pt-br/pagamento']) {
       expect(pageMetadata('Title', 'Summary', path).alternates?.languages).toBeUndefined();
     }
     const meta = pageMetadata('Title', 'Summary', localizedPath('guide', 'en'), '/other-post');
@@ -66,7 +66,7 @@ describe('locale and canonical links', () => {
     }
     expect(urls.filter(url => url.startsWith(origin + '/pt-br')).sort()).toEqual(brazilianLandingPages.map(page => origin + localizedPath(page, 'pt-BR')).sort());
     expect(urls.filter(url => url.startsWith(origin + '/ja')).sort()).toEqual([
-      '/ja', '/ja/best-face-swap-apps', '/ja/face-swap', '/ja/how-to-swap-faces',
+      '/ja', '/ja/best-face-swap-apps', '/ja/face-swap', '/ja/how-to-swap-faces', '/ja/pricing',
     ].map(path => origin + path));
     expect(urls).not.toContain(origin + '/blog/other');
     vi.stubEnv('APP_ENV', 'staging');

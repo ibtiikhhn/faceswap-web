@@ -22,10 +22,10 @@ const paths = {
   checkout: { ja: '/ja/checkout', en: '/checkout', 'pt-BR': '/pt-br/pagamento' },
 } as const satisfies Record<string, Record<Locale, string | null>>;
 export type LocalizedPage = keyof typeof paths;
-export const translatedPages = ['home', 'editor', 'guide', 'apps', 'professional', 'birthday'] as const satisfies readonly LocalizedPage[];
+export const translatedPages = ['home', 'editor', 'guide', 'apps', 'professional', 'birthday', 'pricing'] as const satisfies readonly LocalizedPage[];
 export type TranslatedPage = typeof translatedPages[number];
 
-export const japaneseLandingPages = ['home', 'editor', 'guide', 'apps'] as const satisfies readonly TranslatedPage[];
+export const japaneseLandingPages = ['home', 'editor', 'guide', 'apps', 'pricing'] as const satisfies readonly TranslatedPage[];
 export function pageLocales(page: LocalizedPage) {
   return locales.filter(locale => paths[page][locale] !== null);
 }

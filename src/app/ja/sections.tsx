@@ -5,12 +5,13 @@ import { absoluteUrl, serializeJsonLd, siteName, socialPreview } from '@/lib/seo
 import { ArrowUpRight } from '@/components/icons';
 import styles from './sections.module.css';
 
-type Page = typeof japaneseLandingPages[number];
+type Page = Exclude<typeof japaneseLandingPages[number], 'pricing'>;
 type FAQ = readonly (readonly [string, string])[];
 const labels = {
   home: 'AI顔入れ替えの作例',
   editor: '写真の顔を入れ替える',
   guide: 'スマホで顔を入れ替える方法',
+  pricing: '顔入れ替えの料金を比較',
   apps: '顔交換アプリ・サイトを比較',
 };
 

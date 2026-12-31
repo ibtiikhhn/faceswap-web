@@ -14,7 +14,6 @@ import Guide, { metadata as guide } from '@/app/pt-br/como-colocar-meu-rosto-em-
 import { metadata as dashboard } from '@/app/pt-br/painel/layout';
 import { metadata as checkout } from '@/app/pt-br/pagamento/page';
 import { metadata as login } from '@/app/pt-br/entrar/page';
-import { metadata as plans } from '@/app/pt-br/planos/page';
 
 vi.mock('@/components/account-provider', () => ({ useAccount: () => ({ account: null, loading: true, error: '' }) }));
 
@@ -63,6 +62,6 @@ describe('Brazilian search content', () => {
   });
 
   it('keeps private and utility pages out of search', () => {
-    for (const meta of [dashboard, checkout, login, plans]) expect(meta.robots).toMatchObject({ index: false });
+    for (const meta of [dashboard, checkout, login]) expect(meta.robots).toMatchObject({ index: false });
   });
 });
